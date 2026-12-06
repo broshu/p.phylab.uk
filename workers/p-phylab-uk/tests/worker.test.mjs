@@ -242,6 +242,7 @@ test('互动实验跳转到 phylab.uk/labs/，列表页 /games/ 留在本站', a
   assert.deepEqual(await go('/games/cyclotron/index.html'), [301, 'https://phylab.uk/labs/cyclotron/']);
   assert.deepEqual(await go('/games/phi-c-oscillation/?x=1'), [301, 'https://phylab.uk/labs/shm-phase-offset/?x=1']);
   assert.deepEqual(await go('/games/dynamic-equilibrium/'), [301, 'https://phylab.uk/labs/cn/dynamic-equilibrium/']);
+  assert.deepEqual(await go('/games/conveyor-belt/'), [301, 'https://phylab.uk/labs/cn/conveyor-belt/']);
   assert.deepEqual(await go('/games/frame-sequencer/samples/spring.mp4'), [301, 'https://phylab.uk/labs/frame-sequencer/samples/spring.mp4']);
   const [status] = await go('/games/');
   assert.notEqual(status, 301);
