@@ -59,7 +59,7 @@
     :focus-visible { outline: calc(var(--u) * .22) solid var(--scope); outline-offset: calc(var(--u) * .18); }
     [hidden] { display: none !important; }
 
-    .app { height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+    .app { height: 100dvh; display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); }
 
     /* ---------------------------------------------------------- 顶栏 */
     .bar {
@@ -68,6 +68,7 @@
       border-bottom: 1px solid var(--rule);
       background: rgba(233, 238, 241, .92);
     }
+    .bar > :not(.brand) { flex: none; }
     .brand { display: flex; align-items: baseline; gap: calc(var(--u) * .9); margin-right: auto; min-width: 0; }
     .brand strong { font-size: calc(var(--u) * 1.9); font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
     .crumbs { color: var(--ink-2); font-size: calc(var(--u) * 1.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -321,7 +322,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=c457a027"></script>
+  <script src="data.js?v=acd93174"></script>
   <script src="assets/exams/releases.js?v=1"></script>
   <script defer src="/vendor/katex-0.16.11/katex.min.js"
           integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
