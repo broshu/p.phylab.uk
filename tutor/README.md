@@ -31,7 +31,7 @@ tutor/
 ├── assets/             题图、解析配图、动画（按书分文件夹，md 里用 assets/... 引用）
 └── tools/
     ├── docx_to_topics.py   从三维设计教师用书 docx 生成一节的草稿（题干、答案、原书解析、配图）
-    ├── figures/            解析里的静态辅助图（SVG，svgfig.py 是小画板，bx2_ch5.py 等按章生成到 assets/bx2）
+    ├── figures/            解析里的静态辅助图（SVG，svgfig.py 是小画板，bx2_ch5.py 等按章、bx2_tests.py 按章末检测卷生成到 assets/bx2）
     ├── animations/         解析里的动画演示（SVG 动画，生成后放进 assets/xx2）
     │   ├── anim.py         第一章：带电粒子轨迹
     │   └── anim2.py        第二章：导体运动 + 同步画出的 v-t / i-t 图像
