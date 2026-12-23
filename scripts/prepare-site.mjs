@@ -1,6 +1,6 @@
 // 生成要发布的网站目录 _site（Cloudflare 构建时运行，见 workers/p-phylab-uk）。
 // 步骤：生成作业答案 → 复制网页 → 整理网址。互动实验在 phylab.uk 仓库，这里只有列表（games.json）。
-// 课件（pptx、pdf、网页课件）不在仓库里，存在 R2，由 Worker 直接提供。
+// 从 /upload/ 上传的课件存在 R2，由 Worker 直接提供；仓库 ppt/ 里的网页课件（.html）随网站一起发布。
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -26,10 +26,11 @@ for (const file of ["index.html", "library.html", "site.css", "site.js", "icon.p
 for (const dir of ["vendor"]) {
   if (existsSync(dir)) cpSync(dir, join("_site", dir), { recursive: true });
 }
-// ppt/ 里只发布课件共用的素材（如 ppt/videos/）；课件本身（pptx、pdf、网页课件）在 R2。
+// ppt/ 里发布课件共用的素材（如 ppt/videos/）和网页课件（.html，英文网址写在 ppt/links.json）；pptx、pdf 在 R2。
 mkdirSync("_site/ppt", { recursive: true });
 for (const entry of readdirSync("ppt", { withFileTypes: true })) {
-  if (entry.isDirectory()) cpSync(join("ppt", entry.name), join("_site", "ppt", entry.name), { recursive: true });
+  const isCourseware = entry.isFile() && /\.html$/i.test(entry.name) && !/^(\.|~\$|template)/i.test(entry.name);
+  if (entry.isDirectory() || isCourseware) cpSync(join("ppt", entry.name), join("_site", "ppt", entry.name), { recursive: true });
 }
 for (const file of ["answers.html", "screen.html", "data.js"]) {
   cpSync(join("tutor", file), join("_site", "tutor", file));

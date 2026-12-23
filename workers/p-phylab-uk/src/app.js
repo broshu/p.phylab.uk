@@ -1,6 +1,7 @@
 // p-phylab-uk：p.phylab.uk 整个网站。
 // - 网页、小游戏、作业问答页面：来自 GitHub 仓库，构建后作为静态文件（env.ASSETS）发布。
-// - 课件（.pptx、.pdf、视频、网页课件）：存在 R2 存储桶（env.COURSEWARE），从 /upload/ 上传。
+// - 课件（.pptx、.pdf、视频、网页课件）：存在 R2 存储桶（env.COURSEWARE），从 /upload/ 上传；
+//   仓库 ppt/ 里的网页课件（.html）作为静态文件发布，两边的课件在列表里排在一起。
 // - /api/* 不经过这里，由 p-ai-tutor Worker 处理。
 //
 // R2 里的结构：
@@ -482,7 +483,7 @@ async function handlePpt(request, env, ctx, url) {
   return env.ASSETS.fetch(request); // 仓库里的文件（模板、视频）或 404
 }
 
-// /manifest.json：仓库构建出的目录 + R2 里的课件
+// /manifest.json：仓库构建出的目录 + R2 里的课件，按时间从新到旧排在一起；网址相同时只列 R2 里的（实际打开的也是它）
 async function handleManifest(request, env) {
   const response = await env.ASSETS.fetch(new Request(new URL('/manifest.json', request.url)));
   const manifest = response.ok ? await response.json() : { sections: [] };
@@ -494,7 +495,11 @@ async function handleManifest(request, env) {
     action: i.ext === 'html' ? 'open' : 'download',
     updatedAt: i.uploadedAt,
   }));
-  if (ppt) ppt.items = [...uploaded, ...ppt.items];
+  if (ppt) {
+    const taken = new Set(uploaded.map((i) => i.href));
+    const time = (i) => Date.parse(i.updatedAt) || 0;
+    ppt.items = [...uploaded, ...ppt.items.filter((i) => !taken.has(i.href))].sort((a, b) => time(b) - time(a));
+  }
   return new Response(JSON.stringify(manifest), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' },
   });

@@ -249,3 +249,24 @@ test('互动实验跳转到 phylab.uk/labs/，列表页 /games/ 留在本站', a
   const [unknown] = await go('/games/jet-roadster/');
   assert.notEqual(unknown, 301);
 });
+
+test('仓库里的网页课件和上传的课件按时间排在一起，网址相同时只列上传的', async () => {
+  const env = makeEnv();
+  await upload(env, '单摆.html', '<p>pendulum</p>', 'simple-pendulum');
+  const assets = env.ASSETS.fetch;
+  const repoItems = [
+    { name: '旧课件', href: '/ppt/old-lesson/', action: 'open', updatedAt: '2020-01-01T00:00:00Z' },
+    { name: '新课件', href: '/ppt/new-lesson/', action: 'open', updatedAt: '2999-01-01T00:00:00Z' },
+    { name: '单摆（仓库）', href: '/ppt/simple-pendulum/', action: 'open', updatedAt: '2999-01-02T00:00:00Z' },
+  ];
+  env.ASSETS.fetch = async (request) => {
+    const path = new URL(request.url).pathname;
+    if (path === '/manifest.json') return Response.json({ sections: [{ id: 'ppt', items: repoItems }] });
+    if (path === '/ppt/new-lesson/') return new Response('from repo');
+    return assets(request);
+  };
+  const manifest = await call(env, '/manifest.json').then((r) => r.json());
+  assert.deepEqual(manifest.sections[0].items.map((i) => i.name), ['新课件', '单摆', '旧课件']);
+  assert.equal(await call(env, '/ppt/new-lesson/').then((r) => r.text()), 'from repo');
+  assert.equal(await call(env, '/ppt/simple-pendulum/').then((r) => r.text()), '<p>pendulum</p>');
+});
