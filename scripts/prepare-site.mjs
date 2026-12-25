@@ -26,10 +26,10 @@ for (const file of ["index.html", "library.html", "site.css", "site.js", "icon.p
 for (const dir of ["vendor"]) {
   if (existsSync(dir)) cpSync(dir, join("_site", dir), { recursive: true });
 }
-// ppt/ 里发布课件共用的素材（如 ppt/videos/）和网页课件（.html，英文网址写在 ppt/links.json）；pptx、pdf 在 R2。
+// ppt/ 里发布课件共用的素材（如 ppt/videos/）、网页课件（.html）和 PDF（英文网址写在 ppt/links.json）；上传的 pptx、pdf 在 R2。
 mkdirSync("_site/ppt", { recursive: true });
 for (const entry of readdirSync("ppt", { withFileTypes: true })) {
-  const isCourseware = entry.isFile() && /\.html$/i.test(entry.name) && !/^(\.|~\$|template)/i.test(entry.name);
+  const isCourseware = entry.isFile() && /\.(html|pdf)$/i.test(entry.name) && !/^(\.|~\$|template)/i.test(entry.name);
   if (entry.isDirectory() || isCourseware) cpSync(join("ppt", entry.name), join("_site", "ppt", entry.name), { recursive: true });
 }
 for (const file of ["answers.html", "screen.html", "data.js"]) {
