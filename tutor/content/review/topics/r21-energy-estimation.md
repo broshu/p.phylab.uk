@@ -165,11 +165,11 @@ $$P=\left(\dfrac69\right)^3\times405\,\mathrm{kW}=120\,\mathrm{kW}$$
 
 $$E_{\mathrm p}=\rho Shg\cdot\dfrac h2=\dfrac12\rho gSh^2$$
 
-$$E_{\mathrm p}=\dfrac12\times10^3\times10\times6.0\times10^{7}\times3^2\,\mathrm{J}=2.7x10^{12}\,\mathrm{J}$$
+$$E_{\mathrm p}=\dfrac12\times10^3\times10\times6.0\times10^{7}\times3^2\,\mathrm{J}=2.7\times10^{12}\,\mathrm{J}$$
 
-一天退潮两次，得到的电能为 $E=2\times20\%\times2.7x10^{12}\,\mathrm{J}=1.08x10^{12}\,\mathrm{J}$，平均功率为
+一天退潮两次，得到的电能为 $E=2\times20\%\times2.7\times10^{12}\,\mathrm{J}=1.08\times10^{12}\,\mathrm{J}$，平均功率为
 
-$$P=\dfrac Et=\dfrac{1.08x10^{12}}{24\times3600}\,\mathrm{W}=1.25\times10^{7}\,\mathrm{W}$$
+$$P=\dfrac Et=\dfrac{1.08\times10^{12}}{24\times3600}\,\mathrm{W}=1.25\times10^{7}\,\mathrm{W}$$
 
 选 **A**。
 
@@ -180,8 +180,8 @@ $$P=\dfrac Et=\dfrac{1.08x10^{12}}{24\times3600}\,\mathrm{W}=1.25\times10^{7}\,\
 提问路线（每次只问一个问题）：
 1. 问：退潮时能流出去发电的是哪一部分水？质量怎样表示？ → 期望：高出外海水面、厚 $h$ 的那一层，$m=\rho Sh$。
 2. 问：这层水从开始放到放完，重心下降多少？ → 期望：平均下降 $\dfrac h2=1.5\,\mathrm{m}$。
-3. 问：一次退潮减少的重力势能是多少？ → 期望：$\dfrac12\rho gSh^2=2.7x10^{12}\,\mathrm{J}$。
-4. 问：一天退潮两次，得到多少电能？ → 期望：$2\times20\%\times2.7x10^{12}\,\mathrm{J}=1.08x10^{12}\,\mathrm{J}$。
+3. 问：一次退潮减少的重力势能是多少？ → 期望：$\dfrac12\rho gSh^2=2.7\times10^{12}\,\mathrm{J}$。
+4. 问：一天退潮两次，得到多少电能？ → 期望：$2\times20\%\times2.7\times10^{12}\,\mathrm{J}=1.08\times10^{12}\,\mathrm{J}$。
 5. 问：求一天的平均功率，时间取多少？选哪一项？ → 期望：$24\times3600\,\mathrm{s}$，$P=1.25\times10^{7}\,\mathrm{W}$，选 A。
 常见错误：
 - 重心下降高度取 $3\,\mathrm{m}$，得 $2.5\times10^{7}\,\mathrm{W}$（选 B）。追问：最上面的水和最下面的水下降的高度一样吗？
@@ -198,10 +198,10 @@ $$P=\dfrac Et=\dfrac{1.08x10^{12}}{24\times3600}\,\mathrm{W}=1.25\times10^{7}\,\
 
 ![第 5 题原题图。](assets/review/r21-q05.png)
 
-- A．$1.0x10^{10}\,\mathrm{J}$
-- B．$8.0x10^{10}\,\mathrm{J}$
-- C．$2.0x10^{11}\,\mathrm{J}$
-- D．$3.2x10^{11}\,\mathrm{J}$
+- A．$1.0\times10^{10}\,\mathrm{J}$
+- B．$8.0\times10^{10}\,\mathrm{J}$
+- C．$2.0\times10^{11}\,\mathrm{J}$
+- D．$3.2\times10^{11}\,\mathrm{J}$
 
 **答案：B**
 
@@ -213,9 +213,9 @@ $$m=\rho Sh=10^3\times2.0\times10^{6}\times4\,\mathrm{kg}=8.0\times10^{9}\,\math
 
 放水过程中这层水的重心下降 $\dfrac h2=2\,\mathrm{m}$，减少的重力势能为
 
-$$E_{\mathrm p}=mg\cdot\dfrac h2=8.0\times10^{9}\times10\times2\,\mathrm{J}=1.6x10^{11}\,\mathrm{J}$$
+$$E_{\mathrm p}=mg\cdot\dfrac h2=8.0\times10^{9}\times10\times2\,\mathrm{J}=1.6\times10^{11}\,\mathrm{J}$$
 
-得到的电能为 $E=50\%\times1.6x10^{11}\,\mathrm{J}=8.0x10^{10}\,\mathrm{J}$，选 **B**。
+得到的电能为 $E=50\%\times1.6\times10^{11}\,\mathrm{J}=8.0\times10^{10}\,\mathrm{J}$，选 **B**。
 
 **问答脚本**
 
@@ -225,7 +225,7 @@ $$E_{\mathrm p}=mg\cdot\dfrac h2=8.0\times10^{9}\times10\times2\,\mathrm{J}=1.6x
 1. 问：坝内比坝外高的那层水有多厚？ → 期望：$4\,\mathrm{m}$。
 2. 问：这层水的质量是多少？ → 期望：$\rho Sh=8.0\times10^{9}\,\mathrm{kg}$。
 3. 问：放水时这层水的重心下降多少？ → 期望：$2\,\mathrm{m}$。
-4. 问：减少的重力势能和得到的电能各是多少？选哪一项？ → 期望：$1.6x10^{11}\,\mathrm{J}$，乘 50% 得 $8.0x10^{10}\,\mathrm{J}$，选 B。
+4. 问：减少的重力势能和得到的电能各是多少？选哪一项？ → 期望：$1.6\times10^{11}\,\mathrm{J}$，乘 50% 得 $8.0\times10^{10}\,\mathrm{J}$，选 B。
 常见错误：
 - 用 $20\,\mathrm{m}$ 当作水层厚度。追问：坝内水位降到多高就不再流出了？
 - 重心下降高度取 $4\,\mathrm{m}$。追问：水面从 $20\,\mathrm{m}$ 降到 $16\,\mathrm{m}$，刚开始流出的水和最后流出的水，落差一样吗？
@@ -241,10 +241,10 @@ $$E_{\mathrm p}=mg\cdot\dfrac h2=8.0\times10^{9}\times10\times2\,\mathrm{J}=1.6x
 
 ![第 6 题原题图。](assets/review/r21-q06.png)
 
-- A．$4.0x10^{10}\,\mathrm{J}$
-- B．$1.5x10^{10}\,\mathrm{J}$
-- C．$3.2x10^{11}\,\mathrm{J}$
-- D．$1.5x10^{11}\,\mathrm{J}$
+- A．$4.0\times10^{10}\,\mathrm{J}$
+- B．$1.5\times10^{10}\,\mathrm{J}$
+- C．$3.2\times10^{11}\,\mathrm{J}$
+- D．$1.5\times10^{11}\,\mathrm{J}$
 
 **答案：C**
 
@@ -252,11 +252,11 @@ $$E_{\mathrm p}=mg\cdot\dfrac h2=8.0\times10^{9}\times10\times2\,\mathrm{J}=1.6x
 
 每次涨潮流入、每次退潮流出的水质量都是 $m=\rho Sh$，重心都下降 $\dfrac h2$，每次减少的重力势能为
 
-$$E_{\mathrm p}=\rho Shg\cdot\dfrac h2=10^3\times4\times10^{6}\times4\times10\times2\,\mathrm{J}=3.2x10^{11}\,\mathrm{J}$$
+$$E_{\mathrm p}=\rho Shg\cdot\dfrac h2=10^3\times4\times10^{6}\times4\times10\times2\,\mathrm{J}=3.2\times10^{11}\,\mathrm{J}$$
 
 潮水一天涨落两次，涨潮、退潮都发电，一天发电 4 次：
 
-$$E=4\times25\%\times3.2x10^{11}\,\mathrm{J}=3.2x10^{11}\,\mathrm{J}$$
+$$E=4\times25\%\times3.2\times10^{11}\,\mathrm{J}=3.2\times10^{11}\,\mathrm{J}$$
 
 选 **C**。
 
@@ -265,13 +265,13 @@ $$E=4\times25\%\times3.2x10^{11}\,\mathrm{J}=3.2x10^{11}\,\mathrm{J}$$
 本题考点：潮汐发电中重力势能的变化，一天发电的次数。
 已知：水库面积 $S=4\times10^{6}\,\mathrm{m^2}$，内外水面高度差 $h=4\,\mathrm{m}$，涨潮、退潮都发电，一天涨落两次，效率 25%。左图涨潮，水由外流入；右图退潮，水由内流出。
 提问路线（每次只问一个问题）：
-1. 问：涨潮一次流入水库的水质量是多少？ → 期望：$m=\rho Sh=1.6x10^{10}\,\mathrm{kg}$。
+1. 问：涨潮一次流入水库的水质量是多少？ → 期望：$m=\rho Sh=1.6\times10^{10}\,\mathrm{kg}$。
 2. 问：这些水的重心下降多少？ → 期望：$\dfrac h2=2\,\mathrm{m}$。
-3. 问：一次流入减少的重力势能是多少？ → 期望：$3.2x10^{11}\,\mathrm{J}$。
+3. 问：一次流入减少的重力势能是多少？ → 期望：$3.2\times10^{11}\,\mathrm{J}$。
 4. 问：一天里一共发电几次？ → 期望：涨潮两次，退潮两次，共 4 次。
-5. 问：一天的发电量是多少？选哪一项？ → 期望：$4\times25\%\times3.2x10^{11}\,\mathrm{J}=3.2x10^{11}\,\mathrm{J}$，选 C。
+5. 问：一天的发电量是多少？选哪一项？ → 期望：$4\times25\%\times3.2\times10^{11}\,\mathrm{J}=3.2\times10^{11}\,\mathrm{J}$，选 C。
 常见错误：
-- 只算两次，得 $1.6x10^{11}\,\mathrm{J}$（选 D）。追问：这个电站放水时发不发电？
+- 只算两次，得 $1.6\times10^{11}\,\mathrm{J}$（选 D）。追问：这个电站放水时发不发电？
 - 重心下降高度取 $4\,\mathrm{m}$。追问：水库里的水面在升高，后流入的水落差还是 $4\,\mathrm{m}$ 吗？
 总结句：先弄清一次发电的水量和重心下降高度，再数清一天发电几次。
 
@@ -296,13 +296,13 @@ $$E=4\times25\%\times3.2x10^{11}\,\mathrm{J}=3.2x10^{11}\,\mathrm{J}$$
 
 一次落潮放出的水质量 $m=\rho Sh$，重心下降 $\dfrac h2=1.5\,\mathrm{m}$，减少的重力势能为
 
-$$E_{\mathrm p}=\rho Shg\cdot\dfrac h2=1.0\times10^{3}\times5.0\times10^{8}\times3.0\times10\times1.5\,\mathrm{J}=2.25x10^{13}\,\mathrm{J}$$
+$$E_{\mathrm p}=\rho Shg\cdot\dfrac h2=1.0\times10^{3}\times5.0\times10^{8}\times3.0\times10\times1.5\,\mathrm{J}=2.25\times10^{13}\,\mathrm{J}$$
 
 只在落潮时发电，一天两次：
 
-$$E=2\times10\%\times2.25x10^{13}\,\mathrm{J}=4.5x10^{12}\,\mathrm{J}$$
+$$E=2\times10\%\times2.25\times10^{13}\,\mathrm{J}=4.5\times10^{12}\,\mathrm{J}$$
 
-$$P=\dfrac Et=\dfrac{4.5x10^{12}}{24\times3600}\,\mathrm{W}\approx5.2\times10^{7}\,\mathrm{W}=5.2\times10^{4}\,\mathrm{kW}$$
+$$P=\dfrac Et=\dfrac{4.5\times10^{12}}{24\times3600}\,\mathrm{W}\approx5.2\times10^{7}\,\mathrm{W}=5.2\times10^{4}\,\mathrm{kW}$$
 
 选 **B**。
 
@@ -313,8 +313,8 @@ $$P=\dfrac Et=\dfrac{4.5x10^{12}}{24\times3600}\,\mathrm{W}\approx5.2\times10^{7
 提问路线（每次只问一个问题）：
 1. 问：看图甲和图乙，涨潮和落潮哪个过程在发电？ → 期望：只有落潮放水时发电。
 2. 问：一次放出的水质量怎样表示？重心下降多少？ → 期望：$\rho Sh$，下降 $1.5\,\mathrm{m}$。
-3. 问：一次减少的重力势能是多少？ → 期望：$2.25x10^{13}\,\mathrm{J}$。
-4. 问：一天得到多少电能？ → 期望：两次，$4.5x10^{12}\,\mathrm{J}$。
+3. 问：一次减少的重力势能是多少？ → 期望：$2.25\times10^{13}\,\mathrm{J}$。
+4. 问：一天得到多少电能？ → 期望：两次，$4.5\times10^{12}\,\mathrm{J}$。
 5. 问：平均功率是多少千瓦？选哪一项？ → 期望：$5.2\times10^{7}\,\mathrm{W}=5.2\times10^{4}\,\mathrm{kW}$，选 B。
 常见错误：
 - 把涨潮也算成发电，按 4 次算。追问：图甲中的水流推动发电了吗？题目说什么时候发电？
@@ -342,9 +342,9 @@ $$P=\dfrac Et=\dfrac{4.5x10^{12}}{24\times3600}\,\mathrm{W}\approx5.2\times10^{7
 
 $$m=\rho V=1.0\times10^{3}\times1.0\times10^{4}\,\mathrm{kg}=1.0\times10^{7}\,\mathrm{kg}$$
 
-每秒减少的机械能为 $mgh=1.0\times10^{7}\times10\times100\,\mathrm{J}=1.0x10^{10}\,\mathrm{J}$，发电功率为
+每秒减少的机械能为 $mgh=1.0\times10^{7}\times10\times100\,\mathrm{J}=1.0\times10^{10}\,\mathrm{J}$，发电功率为
 
-$$P=90\%\times1.0x10^{10}\,\mathrm{W}=9\times10^{9}\,\mathrm{W}$$
+$$P=90\%\times1.0\times10^{10}\,\mathrm{W}=9\times10^{9}\,\mathrm{W}$$
 
 数量级最接近 $10^{10}\,\mathrm{W}$，选 **A**。
 
@@ -354,8 +354,8 @@ $$P=90\%\times1.0x10^{10}\,\mathrm{W}=9\times10^{9}\,\mathrm{W}$$
 已知：落差 $h=100\,\mathrm{m}$，流量 $1.0\times10^{4}\,\mathrm{m^3/s}$，效率 90%。
 提问路线（每次只问一个问题）：
 1. 问：流量 $1.0\times10^{4}\,\mathrm{m^3/s}$ 说明每秒有多少千克的水流下？ → 期望：$1.0\times10^{7}\,\mathrm{kg}$。
-2. 问：每秒减少的重力势能是多少？ → 期望：$mgh=1.0x10^{10}\,\mathrm{J}$。
-3. 问：发电功率是多少？ → 期望：$0.9\times1.0x10^{10}\,\mathrm{W}=9\times10^{9}\,\mathrm{W}$。
+2. 问：每秒减少的重力势能是多少？ → 期望：$mgh=1.0\times10^{10}\,\mathrm{J}$。
+3. 问：发电功率是多少？ → 期望：$0.9\times1.0\times10^{10}\,\mathrm{W}=9\times10^{9}\,\mathrm{W}$。
 4. 问：它的数量级最接近哪个选项？ → 期望：接近 $10^{10}\,\mathrm{W}$，选 A。
 常见错误：
 - 忘记乘水的密度，得 $9\times10^{6}\,\mathrm{W}$（选 C）。追问：流量给的是体积，算重力势能要用什么？
@@ -410,7 +410,7 @@ $$M=5.76\times10^{5}\times2620\,\mathrm{kg}\approx1.5\times10^{9}\,\mathrm{kg}=1
 
 三峡水电站是我国最大的水力发电站，平均水位落差约为 $100\,\mathrm{m}$，每秒约有 $1\times10^{4}\,\mathrm{m^3}$ 的水用来发电，水的重力势能约有 20% 转化为电能。已知水的密度为 $1.0\times10^{3}\,\mathrm{kg/m^3}$，火电厂每发一度电大约需耗标准煤 $0.3\,\mathrm{kg}$，同时排放二氧化碳 $1\,\mathrm{kg}$。下列说法正确的是（　　）
 
-- A．发电平均功率约为 $2x10^{12}\,\mathrm{W}$
+- A．发电平均功率约为 $2\times10^{12}\,\mathrm{W}$
 - B．日平均发电量约为 $4.8\times10^{7}\,\mathrm{kW\cdot h}$
 - C．相比于同功率的火电厂，每天约可减少煤炭消耗 $2\times10^{6}\,\mathrm{kg}$
 - D．相比于同功率的火电厂，每天约可减少二氧化碳排放 $4.8\times10^{6}\,\mathrm{kg}$
@@ -452,10 +452,10 @@ $$M=5.76\times10^{5}\times2620\,\mathrm{kg}\approx1.5\times10^{9}\,\mathrm{kg}=1
 
 ![第 11 题原题图。](assets/review/r21-q11.png)
 
-- A．$2.4x10^{10}\,\mathrm{W}$，$8.4x10^{10}\,\mathrm{kJ}$
-- B．$6.0\times10^{6}\,\mathrm{W}$，$8.4x10^{10}\,\mathrm{J}$
-- C．$8.4\times10^{6}\,\mathrm{J}$，$8.4x10^{10}\,\mathrm{W}$
-- D．$8.4\times10^{6}\,\mathrm{W}$，$8.4x10^{10}\,\mathrm{J}$
+- A．$2.4\times10^{10}\,\mathrm{W}$，$8.4\times10^{10}\,\mathrm{kJ}$
+- B．$6.0\times10^{6}\,\mathrm{W}$，$8.4\times10^{10}\,\mathrm{J}$
+- C．$8.4\times10^{6}\,\mathrm{J}$，$8.4\times10^{10}\,\mathrm{W}$
+- D．$8.4\times10^{6}\,\mathrm{W}$，$8.4\times10^{10}\,\mathrm{J}$
 
 **答案：D**
 
@@ -463,13 +463,13 @@ $$M=5.76\times10^{5}\times2620\,\mathrm{kg}\approx1.5\times10^{9}\,\mathrm{kg}=1
 
 每天抽上去的水质量为 $m=\rho S\Delta h=10^3\times1.2\times10^{6}\times1\,\mathrm{kg}=1.2\times10^{9}\,\mathrm{kg}$，增加的重力势能为
 
-$$E_{\mathrm p}=mgH=1.2\times10^{9}\times10\times10\,\mathrm{J}=1.2x10^{11}\,\mathrm{J}$$
+$$E_{\mathrm p}=mgH=1.2\times10^{9}\times10\times10\,\mathrm{J}=1.2\times10^{11}\,\mathrm{J}$$
 
 从 11 时到次日 4 时共 $5\,\mathrm{h}$。抽水机消耗的电能有 80% 变成水的重力势能：
 
-$$P=\dfrac{E_{\mathrm p}}{80\%\cdot t}=\dfrac{1.2x10^{11}}{0.8\times5\times3600}\,\mathrm{W}\approx8.3\times10^{6}\,\mathrm{W}$$
+$$P=\dfrac{E_{\mathrm p}}{80\%\cdot t}=\dfrac{1.2\times10^{11}}{0.8\times5\times3600}\,\mathrm{W}\approx8.3\times10^{6}\,\mathrm{W}$$
 
-放水发电得到的电能为 $W=70\%E_{\mathrm p}=8.4x10^{10}\,\mathrm{J}$。最接近的是 **D**。
+放水发电得到的电能为 $W=70\%E_{\mathrm p}=8.4\times10^{10}\,\mathrm{J}$。最接近的是 **D**。
 
 **问答脚本**
 
@@ -477,10 +477,10 @@ $$P=\dfrac{E_{\mathrm p}}{80\%\cdot t}=\dfrac{1.2x10^{11}}{0.8\times5\times3600}
 已知：水库面积 $1.2\times10^{6}\,\mathrm{m^2}$，水面增高 $1\,\mathrm{m}$，水上升高度 $10\,\mathrm{m}$，抽水 $5\,\mathrm{h}$，抽水效率 80%，发电效率 70%。
 提问路线（每次只问一个问题）：
 1. 问：每天抽上去的水质量是多少？ → 期望：$1.2\times10^{9}\,\mathrm{kg}$。
-2. 问：这些水增加的重力势能是多少？ → 期望：$1.2x10^{11}\,\mathrm{J}$。
+2. 问：这些水增加的重力势能是多少？ → 期望：$1.2\times10^{11}\,\mathrm{J}$。
 3. 问：抽水机消耗的电能比这个多还是少？怎样列式？ → 期望：多，$Pt\times80\%=mgH$。
 4. 问：抽水时间是多少？功率约是多少？ → 期望：$5\,\mathrm{h}$，约 $8.3\times10^{6}\,\mathrm{W}$。
-5. 问：放水发电得到多少电能？选哪一项？ → 期望：$1.2x10^{11}\,\mathrm{J}\times70\%=8.4x10^{10}\,\mathrm{J}$，选 D。
+5. 问：放水发电得到多少电能？选哪一项？ → 期望：$1.2\times10^{11}\,\mathrm{J}\times70\%=8.4\times10^{10}\,\mathrm{J}$，选 D。
 常见错误：
 - 功率除以 80% 写成乘 80%，得约 $6.7\times10^{6}\,\mathrm{W}$。追问：抽水机消耗的电能和水得到的能量，哪个大？
 - 不看单位，在 C、D 之间选错。追问：功率的单位是瓦还是焦？
@@ -696,7 +696,7 @@ $$P=23\%\times70\,\mathrm{kW}=16.1\,\mathrm{kW}$$
 - A．太阳垂直射到地面附近的热辐射功率为 $7\times10^{3}\,\mathrm{W}$
 - B．这台热水器单位时间聚集的太阳能最多为 $7\times10^{3}\,\mathrm{J}$
 - C．这台热水器一天内最多能利用的太阳能为 $5.6\times10^{4}\,\mathrm{J}$
-- D．这台热水器全年内最多转化的水的内能约为 $1.4x10^{10}\,\mathrm{J}$
+- D．这台热水器全年内最多转化的水的内能约为 $1.4\times10^{10}\,\mathrm{J}$
 
 **答案：A**
 
@@ -705,7 +705,7 @@ $$P=23\%\times70\,\mathrm{kW}=16.1\,\mathrm{kW}$$
 - A：$E_0$ 就是每平方米每秒得到的能量，这里说的是单位面积上的辐射功率，为 $7\times10^{3}\,\mathrm{W}$，正确。
 - B：聚热面积是 $2\,\mathrm{m^2}$，每秒聚集 $7\times10^{3}\times2\,\mathrm{J}=1.4\times10^{4}\,\mathrm{J}$，错。
 - C：一天照到热水器上的太阳能为 $1.4\times10^{4}\times4\times3600\,\mathrm{J}\approx2.0\times10^{8}\,\mathrm{J}$，乘 20% 后约 $4.0\times10^{7}\,\mathrm{J}$，都不是 $5.6\times10^{4}\,\mathrm{J}$，错。
-- D：全年转化的水的内能为 $2.016\times10^{8}\times365\times20\%\,\mathrm{J}\approx1.47x10^{10}\,\mathrm{J}$，约为 $1.5x10^{10}\,\mathrm{J}$，错。
+- D：全年转化的水的内能为 $2.016\times10^{8}\times365\times20\%\,\mathrm{J}\approx1.47\times10^{10}\,\mathrm{J}$，约为 $1.5\times10^{10}\,\mathrm{J}$，错。
 
 选 **A**。
 
@@ -717,7 +717,7 @@ $$P=23\%\times70\,\mathrm{kW}=16.1\,\mathrm{kW}$$
 1. 问：$E_0$ 表示什么？每平方米上的辐射功率是多少？ → 期望：每秒每平方米的能量，$7\times10^{3}\,\mathrm{W}$，A 对。
 2. 问：这台热水器每秒聚集多少太阳能？ → 期望：面积 $2\,\mathrm{m^2}$，$1.4\times10^{4}\,\mathrm{J}$，B 错。
 3. 问：一天照到热水器上的太阳能是多少？ → 期望：约 $2.0\times10^{8}\,\mathrm{J}$，C 错。
-4. 问：全年转化为水的内能是多少？ → 期望：$2.016\times10^{8}\times365\times0.2\,\mathrm{J}\approx1.47x10^{10}\,\mathrm{J}$，D 的数值不准确。
+4. 问：全年转化为水的内能是多少？ → 期望：$2.016\times10^{8}\times365\times0.2\,\mathrm{J}\approx1.47\times10^{10}\,\mathrm{J}$，D 的数值不准确。
 5. 问：选哪一项？ → 期望：选 A。
 常见错误：
 - 计算 C 时把 4 小时当作 4 秒。追问：$7\times10^{3}\times2\times4=5.6\times10^{4}$，这里的 4 是什么单位？
@@ -775,14 +775,14 @@ $$\eta=\dfrac{W_{电}}{W_{总}}=\dfrac{1.152\times10^{6}}{7.2\times10^{6}}=16\%$
 
 **题目**
 
-开发利用可再生能源是新能源战略的重要举措，我国属于太阳能资源丰富的国家之一，全国总面积三分之二以上地区年日照时间大于 $2000\,\mathrm{h}$，年辐射量为 $5\times10^{9}\,\mathrm{J/m^2}$。光伏发电是一种应用“光生伏特效应”器件将光能直接转化为电能的发电方式，既可独立发电又可并网运行。预计 2020 年全国光伏发电装机容量将达到 $2.5x10^{11}\,\mathrm{W}$。通过上述材料可知（　　）
+开发利用可再生能源是新能源战略的重要举措，我国属于太阳能资源丰富的国家之一，全国总面积三分之二以上地区年日照时间大于 $2000\,\mathrm{h}$，年辐射量为 $5\times10^{9}\,\mathrm{J/m^2}$。光伏发电是一种应用“光生伏特效应”器件将光能直接转化为电能的发电方式，既可独立发电又可并网运行。预计 2020 年全国光伏发电装机容量将达到 $2.5\times10^{11}\,\mathrm{W}$。通过上述材料可知（　　）
 
 ![第 20 题原题图。](assets/review/r21-q20.png)
 
 - A．光伏发电利用的太阳能是不可再生能源
 - B．光伏发电系统能够将太阳能转换成电能
 - C．我国总面积三分之二以上地区每年接收到的太阳能是 $5\times10^{9}\,\mathrm{J}$
-- D．预计 2020 年全国光伏发电总量将达到 $2.5x10^{11}\,\mathrm{J}$
+- D．预计 2020 年全国光伏发电总量将达到 $2.5\times10^{11}\,\mathrm{J}$
 
 **答案：B**
 
@@ -791,19 +791,19 @@ $$\eta=\dfrac{W_{电}}{W_{总}}=\dfrac{1.152\times10^{6}}{7.2\times10^{6}}=16\%$
 - A：太阳能是可再生能源，错。
 - B：光伏发电把光能直接转化为电能，正确。
 - C：$5\times10^{9}\,\mathrm{J/m^2}$ 是每平方米一年接收的能量，不是这些地区接收的总量，错。
-- D：$2.5x10^{11}\,\mathrm{W}$ 是功率（装机容量），不是发电的总能量，错。
+- D：$2.5\times10^{11}\,\mathrm{W}$ 是功率（装机容量），不是发电的总能量，错。
 
 选 **B**。
 
 **问答脚本**
 
 本题考点：从材料中区分能量、功率和单位面积的能量。
-已知：年辐射量 $5\times10^{9}\,\mathrm{J/m^2}$；装机容量 $2.5x10^{11}\,\mathrm{W}$。
+已知：年辐射量 $5\times10^{9}\,\mathrm{J/m^2}$；装机容量 $2.5\times10^{11}\,\mathrm{W}$。
 提问路线（每次只问一个问题）：
 1. 问：太阳能是可再生能源吗？ → 期望：是，A 错。
 2. 问：光伏发电是什么能量变成什么能量？ → 期望：光能变成电能，B 对。
 3. 问：$5\times10^{9}\,\mathrm{J/m^2}$ 是总能量还是每平方米的能量？ → 期望：每平方米一年的能量，C 错。
-4. 问：$2.5x10^{11}\,\mathrm{W}$ 是功率还是能量？选哪一项？ → 期望：功率，D 错，选 B。
+4. 问：$2.5\times10^{11}\,\mathrm{W}$ 是功率还是能量？选哪一项？ → 期望：功率，D 错，选 B。
 常见错误：
 - 把装机容量当成发电量（选 D）。追问：瓦是功率的单位还是能量的单位？
 总结句：数值一样，单位不同，物理意义就不同。
@@ -818,8 +818,8 @@ $$\eta=\dfrac{W_{电}}{W_{总}}=\dfrac{1.152\times10^{6}}{7.2\times10^{6}}=16\%$
 
 - A．$2.95\times10^{8}\,\mathrm{kW\cdot h}$
 - B．$2.95\times10^{9}\,\mathrm{kW\cdot h}$
-- C．$1.06x10^{13}\,\mathrm{J}$
-- D．$1.06x10^{15}\,\mathrm{J}$
+- C．$1.06\times10^{13}\,\mathrm{J}$
+- D．$1.06\times10^{15}\,\mathrm{J}$
 
 **答案：B**
 
@@ -829,7 +829,7 @@ $$\eta=\dfrac{W_{电}}{W_{总}}=\dfrac{1.152\times10^{6}}{7.2\times10^{6}}=16\%$
 
 $$W=24.58\%\times10^7\times1200\,\mathrm{kW\cdot h}\approx2.95\times10^{9}\,\mathrm{kW\cdot h}$$
 
-换算成焦耳为 $2.95\times10^{9}\times3.6\times10^{6}\,\mathrm{J}\approx1.06x10^{16}\,\mathrm{J}$，C、D 都不对，选 **B**。
+换算成焦耳为 $2.95\times10^{9}\times3.6\times10^{6}\,\mathrm{J}\approx1.06\times10^{16}\,\mathrm{J}$，C、D 都不对，选 **B**。
 
 **问答脚本**
 
@@ -851,7 +851,7 @@ $$W=24.58\%\times10^7\times1200\,\mathrm{kW\cdot h}\approx2.95\times10^{9}\,\mat
 
 **题目**
 
-太阳能汽车是利用太阳能电池板将太阳能转化为电能工作的一种新型汽车，已知太阳辐射的总功率约为 $4x10^{26}\,\mathrm{W}$，太阳到地球的距离约为 $1.5x10^{11}\,\mathrm{m}$，假设太阳光传播到达地面的过程中约有 40% 的能量损耗。某太阳能汽车所用太阳能电池板接收到的太阳能转化为机械能的转化效率约为 15%。如果驱动该太阳能汽车正常行驶所需的机械功率为 $5\,\mathrm{kW}$，且其中 $\dfrac15$ 来自于太阳能电池，则所需的太阳能电池板的面积至少约为（已知半径为 $R$ 的球体积为 $V=\dfrac43\pi R^3$，表面积为 $S=4\pi R^2$）（　　）
+太阳能汽车是利用太阳能电池板将太阳能转化为电能工作的一种新型汽车，已知太阳辐射的总功率约为 $4\times10^{26}\,\mathrm{W}$，太阳到地球的距离约为 $1.5\times10^{11}\,\mathrm{m}$，假设太阳光传播到达地面的过程中约有 40% 的能量损耗。某太阳能汽车所用太阳能电池板接收到的太阳能转化为机械能的转化效率约为 15%。如果驱动该太阳能汽车正常行驶所需的机械功率为 $5\,\mathrm{kW}$，且其中 $\dfrac15$ 来自于太阳能电池，则所需的太阳能电池板的面积至少约为（已知半径为 $R$ 的球体积为 $V=\dfrac43\pi R^3$，表面积为 $S=4\pi R^2$）（　　）
 
 - A．$2\,\mathrm{m^2}$
 - B．$6\,\mathrm{m^2}$
@@ -864,7 +864,7 @@ $$W=24.58\%\times10^7\times1200\,\mathrm{kW\cdot h}\approx2.95\times10^{9}\,\mat
 
 太阳向四周均匀辐射，到地球处能量分布在半径为日地距离 $r$ 的球面上。损耗 40% 后，地面每平方米接收的功率为
 
-$$P_0=\dfrac{P_{总}}{4\pi r^2}\times60\%=\dfrac{4x10^{26}\times0.6}{4\times3.14\times(1.5x10^{11})^2}\,\mathrm{W}\approx8.5\times10^{2}\,\mathrm{W}$$
+$$P_0=\dfrac{P_{总}}{4\pi r^2}\times60\%=\dfrac{4\times10^{26}\times0.6}{4\times3.14\times(1.5\times10^{11})^2}\,\mathrm{W}\approx8.5\times10^{2}\,\mathrm{W}$$
 
 需要由太阳能提供的机械功率为 $\dfrac15\times5\,\mathrm{kW}=1000\,\mathrm{W}$，设面积为 $S$：
 
@@ -877,7 +877,7 @@ $$S=\dfrac{1000}{8.5\times10^{2}\times0.15}\,\mathrm{m^2}\approx8\,\mathrm{m^2}$
 **问答脚本**
 
 本题考点：辐射能量在球面上均匀分布，效率的连乘。
-已知：太阳辐射总功率 $4x10^{26}\,\mathrm{W}$，日地距离 $1.5x10^{11}\,\mathrm{m}$，途中损耗 40%，电池板到机械能效率 15%，需要 $5\,\mathrm{kW}$ 的 $\dfrac15$。
+已知：太阳辐射总功率 $4\times10^{26}\,\mathrm{W}$，日地距离 $1.5\times10^{11}\,\mathrm{m}$，途中损耗 40%，电池板到机械能效率 15%，需要 $5\,\mathrm{kW}$ 的 $\dfrac15$。
 提问路线（每次只问一个问题）：
 1. 问：太阳辐射到地球这么远时，能量分布在什么面上？ → 期望：半径等于日地距离的球面上。
 2. 问：考虑损耗，地面每平方米接收多大的功率？ → 期望：约 $8.5\times10^{2}\,\mathrm{W}$。
@@ -1140,7 +1140,7 @@ $$W=qU=260\,\mathrm{A\cdot h}\times12\,\mathrm{V}=3120\,\mathrm{W\cdot h}=3.12\,
 
 - A．该洗地机在节能模式下的工作电流为 $6\,\mathrm{A}$
 - B．该洗地机在节能模式下的工作电流为 $0.1\,\mathrm{A}$
-- C．该洗地机内阻约为 $3@\Omega$
+- C．该洗地机内阻约为 $3\,\Omega$
 - D．强效模式下，该洗地机的工作电压约为 $36\,\mathrm{V}$
 
 **答案：A**
@@ -1148,7 +1148,7 @@ $$W=qU=260\,\mathrm{A\cdot h}\times12\,\mathrm{V}=3120\,\mathrm{W\cdot h}=3.12\,
 **解析**
 
 - A、B：电池容量 $4000\,\mathrm{mAh}=4\,\mathrm{A\cdot h}$，节能模式下用 $40\,\mathrm{min}=\dfrac23\,\mathrm{h}$，电流 $I=\dfrac qt=\dfrac{4}{2/3}\,\mathrm{A}=6\,\mathrm{A}$，A 对，B 错。
-- C：洗地机里有电动机，不是纯电阻，不能用 $\dfrac UI$ 或 $\dfrac{P}{I^2}$ 求内阻，$\dfrac{110}{6^2}@\Omega\approx3@\Omega$ 的算法不成立，C 错。
+- C：洗地机里有电动机，不是纯电阻，不能用 $\dfrac UI$ 或 $\dfrac{P}{I^2}$ 求内阻，$\dfrac{110}{6^2}\,\Omega\approx3\,\Omega$ 的算法不成立，C 错。
 - D：节能模式功率为 $110\,\mathrm{W}$，电压 $U=\dfrac PI=\dfrac{110}{6}\,\mathrm{V}\approx18\,\mathrm{V}$，两种模式电压相同，D 错。
 
 选 **A**。
@@ -1220,7 +1220,7 @@ $$W=qU=260\,\mathrm{A\cdot h}\times12\,\mathrm{V}=3120\,\mathrm{W\cdot h}=3.12\,
 - A．扫地机器人充满电后正常工作时间为 $2.5\,\mathrm{h}$
 - B．电池容量为 $5000\,\mathrm{mA\cdot h}$ 指的是电池充满电后的能量
 - C．扫地机器人正常工作 $150\,\mathrm{min}$ 消耗的电能为 $2.7\times10^{5}\,\mathrm{J}$
-- D．扫地机器人电动机的内阻为 $7.5@\Omega$
+- D．扫地机器人电动机的内阻为 $7.5\,\Omega$
 
 **答案：C**
 
@@ -1229,7 +1229,7 @@ $$W=qU=260\,\mathrm{A\cdot h}\times12\,\mathrm{V}=3120\,\mathrm{W\cdot h}=3.12\,
 - A：剩 20% 就返回充电，能用的是 80%：$t=\dfrac{5\,\mathrm{A\cdot h}\times80\%}{2\,\mathrm{A}}=2\,\mathrm{h}$，错。
 - B：毫安时是电荷量的单位，不是能量，错。
 - C：$E=Pt=30\times150\times60\,\mathrm{J}=2.7\times10^{5}\,\mathrm{J}$，正确。
-- D：$\dfrac{P}{I^2}=7.5@\Omega$ 只适用于纯电阻，电动机把一部分电能变成机械能，内阻小于 $7.5@\Omega$，错。
+- D：$\dfrac{P}{I^2}=7.5\,\Omega$ 只适用于纯电阻，电动机把一部分电能变成机械能，内阻小于 $7.5\,\Omega$，错。
 
 选 **C**。
 
@@ -1265,7 +1265,7 @@ $$W=qU=260\,\mathrm{A\cdot h}\times12\,\mathrm{V}=3120\,\mathrm{W\cdot h}=3.12\,
 | 工作电压 | $220\,\mathrm{V}$ / $50\,\mathrm{Hz}$ |
 
 - A．风机转动的角速度为 $314\,\mathrm{rad/s}$
-- B．排风扇的内电阻约为 $8.8@\Omega$
+- B．排风扇的内电阻约为 $8.8\,\Omega$
 - C．空气排出的速度约为 $15\,\mathrm{m/s}$
 - D．出风口半径约为 $0.26\,\mathrm{m}$
 
@@ -1274,7 +1274,7 @@ $$W=qU=260\,\mathrm{A\cdot h}\times12\,\mathrm{V}=3120\,\mathrm{W\cdot h}=3.12\,
 **解析**
 
 - A：$n=\dfrac{1450}{60}\,\mathrm{r/s}$，$\omega=2\pi n\approx152\,\mathrm{rad/s}$，错。
-- B：$I=\dfrac PU=\dfrac{5500}{220}\,\mathrm{A}=25\,\mathrm{A}$，热功率 $P_{热}=35\%\times5500\,\mathrm{W}=1925\,\mathrm{W}$，由 $P_{热}=I^2R$ 得 $R\approx3.1@\Omega$，错。
+- B：$I=\dfrac PU=\dfrac{5500}{220}\,\mathrm{A}=25\,\mathrm{A}$，热功率 $P_{热}=35\%\times5500\,\mathrm{W}=1925\,\mathrm{W}$，由 $P_{热}=I^2R$ 得 $R\approx3.1\,\Omega$，错。
 - C：输出功率 $P_{出}=65\%\times5500\,\mathrm{W}=3575\,\mathrm{W}$，变成空气的动能。每秒排出空气 $Q=\dfrac{22000}{3600}\,\mathrm{m^3}\approx6.1\,\mathrm{m^3}$，由
 
 $$P_{出}t=\dfrac12\rho Qt\,v^2$$
@@ -1292,12 +1292,12 @@ $$P_{出}t=\dfrac12\rho Qt\,v^2$$
 提问路线（每次只问一个问题）：
 1. 问：转速化成每秒多少转？角速度多大？ → 期望：约 $24.2\,\mathrm{r/s}$，$\omega\approx152\,\mathrm{rad/s}$，A 错。
 2. 问：电流是多少？发热的功率占多少？ → 期望：$25\,\mathrm{A}$，$35\%\times5500\,\mathrm{W}=1925\,\mathrm{W}$。
-3. 问：内阻多大？ → 期望：$\dfrac{1925}{25^2}@\Omega\approx3.1@\Omega$，B 错。
+3. 问：内阻多大？ → 期望：$\dfrac{1925}{25^2}\,\Omega\approx3.1\,\Omega$，B 错。
 4. 问：输出的机械功率变成了什么？每秒排出多少空气？ → 期望：空气的动能，约 $6.1\,\mathrm{m^3}$。
 5. 问：空气排出的速度多大？ → 期望：约 $30\,\mathrm{m/s}$，C 错。
 6. 问：由流量和速度求出风口半径，选哪一项？ → 期望：$r=\sqrt{\dfrac{Q}{\pi v}}\approx0.26\,\mathrm{m}$，选 D。
 常见错误：
-- 用 $\dfrac UI$ 求内阻，得 $8.8@\Omega$（选 B）。追问：风机是纯电阻吗？
+- 用 $\dfrac UI$ 求内阻，得 $8.8\,\Omega$（选 B）。追问：风机是纯电阻吗？
 - 角速度用 $50\,\mathrm{Hz}$ 算，得 $314\,\mathrm{rad/s}$（选 A）。追问：$50\,\mathrm{Hz}$ 是交流电的频率，风机的转速表里写的是多少？
 总结句：电功率分成热功率和输出功率，输出功率等于每秒排出空气的动能。
 

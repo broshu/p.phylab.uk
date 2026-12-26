@@ -227,7 +227,7 @@ $$E_{\mathrm{pm}}=(1.2+1.28)mgR=2.48mgR$$
 
 （3）要使游戏成功，弹簧的弹性势能 $E_{\mathrm p}$ 与高度 $h$ 之间满足的关系。
 
-**答案：（1）$1\,\mathrm{m/s}$；（2）$0.14\,\mathrm{N}$，$8.0x10^{-3}\,\mathrm{J}$；（3）$E_{\mathrm p}=2x10^{-3}(10h+3)\,\mathrm{J}$（$h$ 以米为单位），其中 $0.05\,\mathrm{m}\le h\le0.2\,\mathrm{m}$**
+**答案：（1）$1\,\mathrm{m/s}$；（2）$0.14\,\mathrm{N}$，$8.0\times10^{-3}\,\mathrm{J}$；（3）$E_{\mathrm p}=2\times10^{-3}(10h+3)\,\mathrm{J}$（$h$ 以米为单位），其中 $0.05\,\mathrm{m}\le h\le0.2\,\mathrm{m}$**
 
 **解析**
 
@@ -249,17 +249,17 @@ $$F_{\mathrm N}'=0.02\,\mathrm{N}+0.12\,\mathrm{N}=0.14\,\mathrm{N}$$
 
 由牛顿第三定律，压力大小 $F_{\mathrm N}=0.14\,\mathrm{N}$。从 $O$ 到 $B$ 由能量守恒
 
-$$E_{\mathrm p0}=\mu mg(L_1+L_2)+mgh=8.0x10^{-3}\,\mathrm{J}$$
+$$E_{\mathrm p0}=\mu mg(L_1+L_2)+mgh=8.0\times10^{-3}\,\mathrm{J}$$
 
 （3）恰好停在 $B$ 端时，从 $O$ 到 $B$
 
-$$E_{\mathrm p}=\mu mg(L_1+L_2)+mgh=2x10^{-3}(10h+3)\,\mathrm{J}$$
+$$E_{\mathrm p}=\mu mg(L_1+L_2)+mgh=2\times10^{-3}(10h+3)\,\mathrm{J}$$
 
 $h$ 还要满足两个条件。
 
 ① 能过圆轨道最高点：
 
-$$E_{\mathrm p}\ge\mu mgL_1+mg\cdot2r+\dfrac12mv_F^2=7x10^{-3}\,\mathrm{J}$$
+$$E_{\mathrm p}\ge\mu mgL_1+mg\cdot2r+\dfrac12mv_F^2=7\times10^{-3}\,\mathrm{J}$$
 
 得 $h\ge0.05\,\mathrm{m}$。
 
@@ -272,14 +272,14 @@ $$\tan\theta=\dfrac{h}{L_2}\le\mu,\quad h\le0.2\,\mathrm{m}$$
 **问答脚本**
 
 本题考点：圆轨道临界条件，能量守恒，斜面上摩擦力做功和静止条件。
-已知：滑块从右边 $O$ 弹出，经 $OE$、圆轨道、$EA$，冲上斜轨 $AB$；$C$ 在 $B$ 正下方，$AC=L_2$ 是水平距离；$r=0.1\,\mathrm{m}$，$L_1=0.2\,\mathrm{m}$，$L_2=0.4\,\mathrm{m}$，$\mu=0.5$，$m=2x10^{-3}\,\mathrm{kg}$。
+已知：滑块从右边 $O$ 弹出，经 $OE$、圆轨道、$EA$，冲上斜轨 $AB$；$C$ 在 $B$ 正下方，$AC=L_2$ 是水平距离；$r=0.1\,\mathrm{m}$，$L_1=0.2\,\mathrm{m}$，$L_2=0.4\,\mathrm{m}$，$\mu=0.5$，$m=2\times10^{-3}\,\mathrm{kg}$。
 提问路线（每次只问一个问题）：
 1. 问：恰过 $F$ 点时速度多大？ → 期望：$\sqrt{gr}=1\,\mathrm{m/s}$。
 2. 问：滑块从 $A$ 滑到 $B$ 克服摩擦力做多少功？与倾角有关吗？ → 期望：$\mu mgL_2$，与倾角无关。
 3. 问：$h=0.1\,\mathrm{m}$ 时，$v_E^2$ 是多少？ → 期望：$2g(h+\mu L_2)=6\,\mathrm{m^2/s^2}$。
 4. 问：在 $E$ 点对轨道的压力是多少？ → 期望：$mg+m\dfrac{v_E^2}{r}=0.14\,\mathrm{N}$。
-5. 问：弹簧的弹性势能等于哪几部分能量之和？ → 期望：$OE$、$AB$ 上克服摩擦力做的功和增加的重力势能，$8.0x10^{-3}\,\mathrm{J}$。
-6. 问：一般情况下 $E_{\mathrm p}$ 和 $h$ 的关系式是什么？ → 期望：$E_{\mathrm p}=2x10^{-3}(10h+3)\,\mathrm{J}$。
+5. 问：弹簧的弹性势能等于哪几部分能量之和？ → 期望：$OE$、$AB$ 上克服摩擦力做的功和增加的重力势能，$8.0\times10^{-3}\,\mathrm{J}$。
+6. 问：一般情况下 $E_{\mathrm p}$ 和 $h$ 的关系式是什么？ → 期望：$E_{\mathrm p}=2\times10^{-3}(10h+3)\,\mathrm{J}$。
 7. 问：游戏成功除了刚好到 $B$，还要满足什么？ → 期望：能过 $F$ 点；停在 $B$ 端后不滑下来。
 8. 问：两个条件各给出 $h$ 的什么范围？ → 期望：$h\ge0.05\,\mathrm{m}$；$\tan\theta\le\mu$，$h\le0.2\,\mathrm{m}$。
 常见错误：

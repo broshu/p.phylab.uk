@@ -64,11 +64,11 @@ source: 第11讲 学考实验（1）
 
 （2）$C$ 点速度等于 $BD$ 段的平均速度：
 
-$$v_C=\dfrac{x_{BD}}{2T}=\dfrac{(42.00-12.00)x10^{-2}}{2\times0.1}\,\mathrm{m/s}=1.5\,\mathrm{m/s}$$
+$$v_C=\dfrac{x_{BD}}{2T}=\dfrac{(42.00-12.00)\times10^{-2}}{2\times0.1}\,\mathrm{m/s}=1.5\,\mathrm{m/s}$$
 
 用 $AC$、$CE$ 两段求加速度：
 
-$$a=\dfrac{x_{CE}-x_{AC}}{(2T)^2}=\dfrac{(60.00-26.00-26.00)x10^{-2}}{0.2^2}\,\mathrm{m/s^2}=2.0\,\mathrm{m/s^2}$$
+$$a=\dfrac{x_{CE}-x_{AC}}{(2T)^2}=\dfrac{(60.00-26.00-26.00)\times10^{-2}}{0.2^2}\,\mathrm{m/s^2}=2.0\,\mathrm{m/s^2}$$
 
 **问答脚本**
 
@@ -112,7 +112,7 @@ $$a=\dfrac{x_{CE}-x_{AC}}{(2T)^2}=\dfrac{(60.00-26.00-26.00)x10^{-2}}{0.2^2}\,\m
 
 （2）刻度尺最小分度为 $1\,\mathrm{mm}$，要估读到 $0.1\,\mathrm{mm}$，计数点 1 读数为 $2.75\,\mathrm{cm}$，计数点 3 读数为 $8.65\,\mathrm{cm}$。相邻点间隔 $T=0.02\,\mathrm{s}$：
 
-$$v_2=\dfrac{x_{13}}{2T}=\dfrac{(8.65-2.75)x10^{-2}}{2\times0.02}\,\mathrm{m/s}=1.48\,\mathrm{m/s}$$
+$$v_2=\dfrac{x_{13}}{2T}=\dfrac{(8.65-2.75)\times10^{-2}}{2\times0.02}\,\mathrm{m/s}=1.48\,\mathrm{m/s}$$
 
 **问答脚本**
 
@@ -160,11 +160,11 @@ $$v_2=\dfrac{x_{13}}{2T}=\dfrac{(8.65-2.75)x10^{-2}}{2\times0.02}\,\mathrm{m/s}=
 
 （3）相邻位移差都是 $\Delta s=0.62\,\mathrm{cm}$：
 
-$$a=\dfrac{\Delta s}{T^2}=\dfrac{0.62x10^{-2}}{0.10^2}\,\mathrm{m/s^2}=0.62\,\mathrm{m/s^2}$$
+$$a=\dfrac{\Delta s}{T^2}=\dfrac{0.62\times10^{-2}}{0.10^2}\,\mathrm{m/s^2}=0.62\,\mathrm{m/s^2}$$
 
 $F$ 点速度等于 $EG$ 段的平均速度：
 
-$$v_F=\dfrac{s_5+s_6}{2T}=\dfrac{(9.53+10.15)x10^{-2}}{0.20}\,\mathrm{m/s}\approx0.98\,\mathrm{m/s}$$
+$$v_F=\dfrac{s_5+s_6}{2T}=\dfrac{(9.53+10.15)\times10^{-2}}{0.20}\,\mathrm{m/s}\approx0.98\,\mathrm{m/s}$$
 
 **问答脚本**
 
@@ -369,7 +369,7 @@ $$F=7\times0.5\,\mathrm{N}=3.5\,\mathrm{N}$$
 
 （5）由图戊，相邻计数点间有 5 个间隔，$T=0.1\,\mathrm{s}$。取 $OB$、$BD$ 两段：
 
-$$a=\dfrac{x_{BD}-x_{OB}}{(2T)^2}=\dfrac{(12.29-5.04-5.04)x10^{-2}}{0.2^2}\,\mathrm{m/s^2}\approx0.55\,\mathrm{m/s^2}$$
+$$a=\dfrac{x_{BD}-x_{OB}}{(2T)^2}=\dfrac{(12.29-5.04-5.04)\times10^{-2}}{0.2^2}\,\mathrm{m/s^2}\approx0.55\,\mathrm{m/s^2}$$
 
 **问答脚本**
 
@@ -599,7 +599,7 @@ $$v_B=\sqrt{1.5^2+2.0^2}\,\mathrm{m/s}=2.5\,\mathrm{m/s}$$
 
 （2）刻度尺最小分度 $1\,\mathrm{mm}$，$D$ 点读数为 $3.70\,\mathrm{cm}$，$A$ 点读数为 $1.00\,\mathrm{cm}$。$A$ 到 $D$ 有 3 个间隔：
 
-$$\bar v=\dfrac{(3.70-1.00)x10^{-2}}{3\times0.02}\,\mathrm{m/s}=0.450\,\mathrm{m/s}$$
+$$\bar v=\dfrac{(3.70-1.00)\times10^{-2}}{3\times0.02}\,\mathrm{m/s}=0.450\,\mathrm{m/s}$$
 
 **问答脚本**
 
@@ -634,11 +634,11 @@ $A$ 点对准第 3 条毫米刻线，估读一位，读数为 $0.30\,\mathrm{cm}
 
 计数点间隔 $T=5\times0.02\,\mathrm{s}=0.1\,\mathrm{s}$。$C$ 点速度等于 $BD$ 段的平均速度：
 
-$$v_C=\dfrac{(2.40-0.80)x10^{-2}}{2\times0.1}\,\mathrm{m/s}=0.080\,\mathrm{m/s}$$
+$$v_C=\dfrac{(2.40-0.80)\times10^{-2}}{2\times0.1}\,\mathrm{m/s}=0.080\,\mathrm{m/s}$$
 
 用 $OC$、$CF$ 两大段求加速度：
 
-$$a=\dfrac{x_{CF}-x_{OC}}{(3T)^2}=\dfrac{(4.80-1.50-1.50)x10^{-2}}{0.3^2}\,\mathrm{m/s^2}=0.20\,\mathrm{m/s^2}$$
+$$a=\dfrac{x_{CF}-x_{OC}}{(3T)^2}=\dfrac{(4.80-1.50-1.50)\times10^{-2}}{0.3^2}\,\mathrm{m/s^2}=0.20\,\mathrm{m/s^2}$$
 
 **问答脚本**
 
@@ -677,7 +677,7 @@ $$a=\dfrac{x_{CF}-x_{OC}}{(3T)^2}=\dfrac{(4.80-1.50-1.50)x10^{-2}}{0.3^2}\,\math
 
 **方法一**：$BD$、$DF$ 两段时间都是 $4T=0.08\,\mathrm{s}$，由相邻相等时间内的位移差
 
-$$a=\dfrac{(x_F-x_D)-(x_D-x_B)}{(4T)^2}=\dfrac{(12.5-6.3)x10^{-2}}{0.08^2}\,\mathrm{m/s^2}\approx9.7\,\mathrm{m/s^2}$$
+$$a=\dfrac{(x_F-x_D)-(x_D-x_B)}{(4T)^2}=\dfrac{(12.5-6.3)\times10^{-2}}{0.08^2}\,\mathrm{m/s^2}\approx9.7\,\mathrm{m/s^2}$$
 
 **方法二**：$A$ 点是下落的起点，$x=\dfrac12at^2$，即 $\dfrac xt=\dfrac12at$。以 $\dfrac xt$ 为纵轴、$t$ 为横轴作图，图线是过原点的直线，斜率 $k=\dfrac12a$，$a=2k$。
 
