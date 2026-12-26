@@ -322,7 +322,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=3a583888"></script>
+  <script src="data.js?v=68a9f56b"></script>
   <script src="assets/exams/releases.js?v=1"></script>
   <script defer src="/vendor/katex-0.16.11/katex.min.js"
           integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
@@ -747,8 +747,9 @@
       $("stem").querySelectorAll("a").forEach((a) => a.replaceWith(...a.childNodes));
       // 题图挪到题干文字后、选项前：大屏上不用往下翻就能看到图
       const firstList = $("stem").querySelector("ul");
-      // 选修一、必修二的复合题保留原书各小问的配图位置，避免两组实验的图片混在一起。
-      if (firstList && !["xx1", "bx2"].includes(state.book.id)) $("stem").querySelectorAll("figure").forEach((f) => firstList.before(f));
+      // 选修一、必修二、学考复习和 s04 的复合题保留原卷各小问的配图位置，避免不同小问的图片混在一起。
+      const keepPlace = ["xx1", "bx2", "review"].includes(state.book.id) || state.chapter.id === "s04";
+      if (firstList && (!keepPlace || (state.chapter.id === "s04" && /选/.test(q.type)))) $("stem").querySelectorAll("figure").forEach((f) => firstList.before(f));
       typeset($("stem"));
       if (ex) typeset($("key"));
       $("problem").scrollTop = 0;
