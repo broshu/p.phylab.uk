@@ -24,9 +24,10 @@ tutor/
 │   ├── bx2/            必修二作业本      网址里叫 b2（32 节 368 题，题目和问答脚本齐全）
 │   ├── xx1/            选修一作业本      网址里叫 x1
 │   ├── xx2/            选修二作业本      网址里叫 x2
-│   └── exams/          考试讲评          网址里叫 exam（学生手上已有答案，AI 只答疑）
+│   ├── exams/          考试讲评          网址里叫 exam（学生手上已有答案，AI 只答疑）
+│   └── review/         学考复习          网址里叫 review（近期复习资料的题目；chapters.txt 第三栏是分组名）
 │       每个文件夹里：chapters.txt（章节顺序）+ topics/<章节id>*.md（每节一个文件）
-├── guides/             问答脚本的原稿，按书分文件夹（bx1/ bx2/ xx1/ xx2/ exams/）
+├── guides/             问答脚本的原稿，按书分文件夹（bx1/ bx2/ xx1/ xx2/ exams/ review/）
 │   └── insert_guides.py   把原稿插进 content 里对应题目的「**问答脚本**」块
 ├── assets/             题图、解析配图、动画（按书分文件夹，md 里用 assets/... 引用）
 └── tools/

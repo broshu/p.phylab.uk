@@ -30,6 +30,7 @@ BOOKS = [
     {"id": "xx2", "slug": "x2", "title": "选修二作业本", "dir": "content/xx2"},
     # mode=explain：学生手上已有答案，大屏 AI 不隐藏答案，改为解释学生提出的问题
     {"id": "exams", "slug": "exam", "title": "考试讲评", "dir": "content/exams", "mode": "explain"},
+    {"id": "review", "slug": "review", "title": "学考复习", "dir": "content/review"},
 ]
 
 # ---------------------------------------------------------------- markdown
@@ -205,12 +206,16 @@ def build_book(book):
     """编译一本书：读 chapters.txt 定顺序，再把 topics/*.md 填进去。"""
     root = ROOT / book["dir"]
     order = []
+    groups = {}
     for line in (root / "chapters.txt").read_text(encoding="utf8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        cid, title = [p.strip() for p in line.split("|", 1)]
+        # 第三栏可选：分组名。不写时按标题开头的「第X章」分组
+        cid, title, *named = [p.strip() for p in line.split("|", 2)]
         order.append((cid, title))
+        if named:
+            groups[cid] = named[0]
 
     releases_path = root / "releases.json"
     releases = {c["id"]: c for c in json.loads(releases_path.read_text(encoding="utf8"))} if releases_path.exists() else {}
@@ -223,7 +228,7 @@ def build_book(book):
 
     chapters = []
     for cid, title in order:
-        group = (GROUP.match(title).group(1) if GROUP.match(title) else "")
+        group = groups.get(cid) or (GROUP.match(title).group(1) if GROUP.match(title) else "")
         if cid in releases:
             if cid in ready:
                 raise SystemExit(f"{book['id']}：{cid} 的未开放试卷不能同时发布明文题目")
