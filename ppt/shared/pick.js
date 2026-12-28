@@ -57,10 +57,19 @@ function mk(t,id,p){var e=document.createElement(t);if(id)e.id=id;p.appendChild(
 var nm=mk('div','pick-n',ui),hot=mk('div','pick-h',ui),row=mk('div','pick-r',ui),b=mk('button','pick-t',ui);
 b.type='button';b.setAttribute('aria-label','抽人回答');
 b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.5" cy="11" r="5"/><path d="M3.5 27c0-5.4 3.8-9 9-9s9 3.6 9 9"/><path d="M22.6 7.6a3.2 3.2 0 1 1 4.6 2.9c-1 .5-1.5 1.1-1.5 2.2M25.7 16.6v.1"/></svg>';
+// 读出抽中的名字：用电脑自带的中文语音，不联网；没有中文语音或读不了就不出声，别的照常
+var tts=window.speechSynthesis;try{tts&&tts.getVoices()}catch(e){}   // 先要一次，语音列表是慢慢载入的
+function say(n){try{if(!tts||!window.SpeechSynthesisUtterance)return;
+ var all=tts.getVoices(),zh=all.filter(function(v){return /^(zh|cmn)([-_]|$)/i.test(v.lang)&&!/HK|TW|yue/i.test(v.lang)});
+ if(all.length&&!zh.length)return;
+ var u=new SpeechSynthesisUtterance(n);u.lang='zh-CN';u.rate=.9;
+ var v=zh.filter(function(v){return v.localService})[0]||zh.filter(function(v){return !/Google/.test(v.name)})[0]||zh[0];if(v)u.voice=v;
+ if(tts.speaking||tts.pending)tts.cancel();
+ say.u=u;tts.speak(u)}catch(e){}}   // say.u：留住引用，免得没读完就被回收
 // 名字和 5 个名字一起出现，SHOW 毫秒后自己消失；不挡点击，显示着也能翻页、划线
 function show(p){nm.textContent=p.who;hot.innerHTML='';mk('b','',hot).textContent=TIMES+'×';p.hot.forEach(function(n){mk('span','',hot).textContent=n});
  nm.style.display='block';hot.style.display='flex';busy=setTimeout(function(){busy=0;nm.style.display=hot.style.display='none'},SHOW)}
-function go(){if(!cls)cls=choose();if(!cls){ask();return}var p=draw(cls);p.keep();show(p)}
+function go(){if(!cls)cls=choose();if(!cls){ask();return}var p=draw(cls);p.keep();show(p);say(p.who)}
 // 有两个班以上才用得到：第一次点先选班；以后长按图标换班
 function ask(){row.innerHTML='';row.className='on';ids.forEach(function(c){var x=mk('button','',row);x.type='button';x.textContent=c+' 班';x.addEventListener('click',function(e){e.stopPropagation();row.className='';cls=c;set('class',c);go()})})}
 b.addEventListener('pointerdown',function(){held=false;clearTimeout(hold);if(ids.length>1)hold=setTimeout(function(){held=true;ask()},600)});
