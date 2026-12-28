@@ -58,7 +58,7 @@ var nm=mk('div','pick-n',ui),hot=mk('div','pick-h',ui),row=mk('div','pick-r',ui)
 b.type='button';b.setAttribute('aria-label','抽人回答');
 b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.5" cy="11" r="5"/><path d="M3.5 27c0-5.4 3.8-9 9-9s9 3.6 9 9"/><path d="M22.6 7.6a3.2 3.2 0 1 1 4.6 2.9c-1 .5-1.5 1.1-1.5 2.2M25.7 16.6v.1"/></svg>';
 // 读音对照：左边是名单里的字，右边是读的时候换成的同音常用字，只影响读音，屏幕上仍显示原名。读错了就在这里加一条，整个姓名或一个字都行
-var READ={'昕儿':'新而','谌':'陈','懿':'意','玥':'月','衿':'今','煜':'玉'};
+var READ={'昕儿':'新而','谌':'慎','懿':'意','玥':'月','衿':'今','煜':'玉'};
 function sound(n){Object.keys(READ).forEach(function(k){n=n.split(k).join(READ[k])});return n}
 // 读出抽中的名字（右上角 5 个不读）：用电脑自带的中文语音，不联网；没有中文语音或读不了就不出声，别的照常
 var tts=window.speechSynthesis;try{tts&&tts.getVoices()}catch(e){}   // 先要一次，语音列表是慢慢载入的
