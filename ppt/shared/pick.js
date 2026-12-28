@@ -6,8 +6,10 @@
 // 名单只写姓名。加一个班就在 ROSTERS 里加一行，姓名用空格隔开。
 (function(){
 'use strict';
+var own=document.currentScript&&document.currentScript.getAttribute('data-class');   // 引用那行写了 data-class="103" 的课件，直接用那个班
 var ROSTERS={
-'103':'蔡昕儿 陈昊然 陈苏忆 陈一然 陈怡亲 丁一珊 韩佳怡 胡彬玥 梁衿梦 刘楚煜 刘双双 柳懿珊 陆瑶 潘晨旭 王馨语 王一诺 王雨杭 魏依依 温梵一 吴一诺 张歆依 赵怡 赵懿 郑雨霏 周以琳 包宇轩 陈奕楷 谌锦贤 方紫岳 高思淇 来宇轩 梁子涵 沈鑫 慎启道 孙皓轩 孙明宇 谭睿博 汪铭涛 汪雨辰 汪子轩 王佳俊 徐畅 徐承炫 许力川 杨程凯 于泽瀚 周品亦 周邵祺'
+'103':'蔡昕儿 陈昊然 陈苏忆 陈一然 陈怡亲 丁一珊 韩佳怡 胡彬玥 梁衿梦 刘楚煜 刘双双 柳懿珊 陆瑶 潘晨旭 王馨语 王一诺 王雨杭 魏依依 温梵一 吴一诺 张歆依 赵怡 赵懿 郑雨霏 周以琳 包宇轩 陈奕楷 谌锦贤 方紫岳 高思淇 来宇轩 梁子涵 沈鑫 慎启道 孙皓轩 孙明宇 谭睿博 汪铭涛 汪雨辰 汪子轩 王佳俊 徐畅 徐承炫 许力川 杨程凯 于泽瀚 周品亦 周邵祺',
+'208':'陈伊晴 陈禹希 丁晨馨 丁艺涵 高沐馨 高周睿 黄月瑶 刘屹阳 马艺玲 牛子牧 沈诺言 沈熙涵 王伊琳 夏梓娴 郁妍 张栩潼 周蔓绮 陈成硕 陈灏 陈宇轩 程烨 程毅心 董思尧 傅之涵 管浩然 郭啸霖 何文曦 黄俊磊 江宇阳 马可 马宇轩 苗伟哲 潘思远 申傲 史沐歌 田海阳 王涵宇 王瑞泽 王异开 吴晨浩 熊睿泽 俞成 虞翼丞 张珈源 张忻冉 章周晋 周锐涵 朱夕林'
 };
 var ROUND=60*60*1000;   // 一轮从第一次抽算起，过 60 分钟当作新的一节课，重新开始
 var HOT=5,TIMES=10;     // 右上角几个名字、下一次抽时的倍率
@@ -18,7 +20,7 @@ var ids=Object.keys(ROSTERS),mem={},cls=null,busy=0,hold=0,held=false;
 function get(k){try{var v=localStorage.getItem('pick:'+k);if(v!==null)return v}catch(e){}return mem[k]===undefined?null:mem[k]}
 function set(k,v){mem[k]=v;try{localStorage.setItem('pick:'+k,v)}catch(e){}}
 function names(c){return ROSTERS[c].split(/\s+/).filter(Boolean)}
-function choose(){ // 课件名以班级开头的（如“208 学考复习…”）直接用那个班；其余用这台电脑上次选的；只有一个班时不用选
+function choose(){ if(ROSTERS[own])return own;   // 课件名以班级开头的（如“208 学考复习…”）直接用那个班；其余用这台电脑上次选的；只有一个班时不用选
  var t=/^\s*(\d{3})(?!\d)/.exec(document.title),c=get('class');
  return t&&ROSTERS[t[1]]?t[1]:ROSTERS[c]?c:ids.length===1?ids[0]:null}
 function rest(c,d){return names(c).filter(function(n){return d.indexOf(n)<0})}
@@ -47,18 +49,21 @@ var css=document.createElement('style');css.textContent=
 '#pen-ui #pick-r button{width:auto;border-radius:40px;padding:0 1.4em;color:#fff;white-space:nowrap;font:600 max(16px,1.2vw)/1 "PingFang SC","Microsoft YaHei",sans-serif}'+
 '#pick-n,#pick-h{position:fixed;display:none;pointer-events:none;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;font-weight:700;white-space:nowrap}'+
 '#pick-n{left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:18vw;line-height:1.2;color:#1F5FA8;opacity:.5;'+halo('.35vw')+'}'+
+'#pick-n.dk{color:#8FBCF2;'+halo('.35vw','#16243A')+'}'+
 '#pick-h{right:2vw;top:2vw;flex-direction:column;align-items:flex-end;gap:.5vw;font-size:2.6vw;line-height:1.25;color:#15181E;opacity:.75;'+halo('.12vw')+'}'+
+'#pick-h.dk{color:#fff;opacity:.9;'+halo('.12vw','#16243A')+'}'+
 '#pick-h b{padding:.1em .5em;border-radius:.5em;background:#E3001B;color:#fff;font-size:2.4vw;text-shadow:none}'+
 'body.wp-sheet #pen-ui{display:none}';
 document.head.appendChild(css);
-function halo(r){return 'text-shadow:'+[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]].map(function(d){return 'calc('+r+'*'+d[0]+') calc('+r+'*'+d[1]+') 0 #fff'}).join()}   // 白边：深色、浅色页面和照片上都看得清
+function halo(r,c){return 'text-shadow:'+[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]].map(function(d){return 'calc('+r+'*'+d[0]+') calc('+r+'*'+d[1]+') 0 '+(c||'#fff')}).join()}   // 描边：浅色页面和照片上用白边，深色底上用深边
 
 function mk(t,id,p){var e=document.createElement(t);if(id)e.id=id;p.appendChild(e);return e}
 var nm=mk('div','pick-n',ui),hot=mk('div','pick-h',ui),row=mk('div','pick-r',ui),b=mk('button','pick-t',ui);
 b.type='button';b.setAttribute('aria-label','抽人回答');
 b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.5" cy="11" r="5"/><path d="M3.5 27c0-5.4 3.8-9 9-9s9 3.6 9 9"/><path d="M22.6 7.6a3.2 3.2 0 1 1 4.6 2.9c-1 .5-1.5 1.1-1.5 2.2M25.7 16.6v.1"/></svg>';
 // 读音对照：左边是名单里的字，右边是读的时候换成的同音常用字，只影响读音，屏幕上仍显示原名。读错了就在这里加一条，整个姓名或一个字都行
-var READ={'昕儿':'新而','谌':'慎','懿':'意','玥':'月','衿':'今','煜':'玉'};
+var READ={'昕儿':'新而','谌':'慎','懿':'意','玥':'月','衿':'今','煜':'玉',
+ '屹':'意','梓娴':'子贤','栩潼':'许同','蔓绮':'曼起','灏':'浩','烨':'夜','曦':'西','俞':'于','虞翼丞':'于意成','珈':'家','忻':'新'};
 function sound(n){Object.keys(READ).forEach(function(k){n=n.split(k).join(READ[k])});return n}
 // 读出抽中的名字（右上角 5 个不读）：用电脑自带的中文语音，不联网；没有中文语音或读不了就不出声，别的照常
 var tts=window.speechSynthesis;try{tts&&tts.getVoices()}catch(e){}   // 先要一次，语音列表是慢慢载入的
@@ -69,8 +74,13 @@ function say(n){try{if(!tts||!window.SpeechSynthesisUtterance)return;
  var v=zh.filter(function(v){return v.localService})[0]||zh.filter(function(v){return !/Google/.test(v.name)})[0]||zh[0];if(v)u.voice=v;
  if(tts.speaking||tts.pending)tts.cancel();
  say.u=u;tts.speak(u)}catch(e){}}   // say.u：留住引用，免得没读完就被回收
+// 名字压在深色底上时换成浅色字。大名字看屏幕中间，5 个名字看右上角；底下是照片的用原来的蓝字、黑字加白边
+function dark(corner){var s=document.querySelector('#wp-stage .wp-on');if(!s)return false;
+ var full=[].some.call(s.querySelectorAll('img'),function(m){return m.offsetWidth>=s.offsetWidth*.9&&m.offsetHeight>=s.offsetHeight*.9&&(!corner||getComputedStyle(m).objectFit!=='contain')});if(full)return false;
+ for(;s;s=s.parentElement){var c=(getComputedStyle(s).backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(c.length>=3&&c[3]!==0)return .299*c[0]+.587*c[1]+.114*c[2]<110}return false}
 // 名字和 5 个名字一起出现，SHOW 毫秒后自己消失；不挡点击，显示着也能翻页、划线
 function show(p){nm.textContent=p.who;hot.innerHTML='';mk('b','',hot).textContent=TIMES+'×';p.hot.forEach(function(n){mk('span','',hot).textContent=n});
+ nm.className=dark()?'dk':'';hot.className=dark(true)?'dk':'';
  nm.style.display='block';hot.style.display='flex';busy=setTimeout(function(){busy=0;nm.style.display=hot.style.display='none'},SHOW)}
 function go(){if(!cls)cls=choose();if(!cls){ask();return}var p=draw(cls);p.keep();show(p);say(p.who)}
 // 有两个班以上才用得到：第一次点先选班；以后长按图标换班
