@@ -43,7 +43,7 @@ var css=document.createElement('style');css.textContent=
 '#pick-t svg{width:58%;height:58%;pointer-events:none}'+
 '#pick-o{position:fixed;left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;background:rgba(15,18,24,.45);cursor:pointer;z-index:-1}'+
 '#pick-o.on{display:flex}'+
-'#pick-c{min-width:46vw;box-sizing:border-box;padding:3.4vw 5vw 2.2vw;border-radius:2vw;background:#fff;color:#15181E;text-align:center;box-shadow:0 1vw 4vw rgba(0,0,0,.35);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif}'+
+'#pick-c{width:74vw;box-sizing:border-box;padding:3.4vw 3vw 2.2vw;border-radius:2vw;background:#fff;color:#15181E;text-align:center;box-shadow:0 1vw 4vw rgba(0,0,0,.35);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif}'+
 '#pick-n{font-size:11vw;line-height:1.25;font-weight:700;white-space:nowrap;color:#5B6472}'+
 '#pick-n.got{color:#1F5FA8;animation:pick-in .3s ease-out}'+
 '@keyframes pick-in{from{transform:scale(.86)}to{transform:none}}'+
