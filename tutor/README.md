@@ -29,6 +29,7 @@ tutor/
 │   ├── exams/          考试讲评          网址里叫 exam
 │   └── review/         学考复习          网址里叫 review（近期复习资料的题目；chapters.txt 第三栏是分组名）
 │       每个文件夹里：chapters.txt（章节顺序）+ topics/<章节id>*.md（每节一个文件）
+│       可选 figures.txt：题图说明，一行一题「章节id/题号 | 说明」，对着原图写，和图片一起交给 DeepSeek（现在有 review、exams）
 ├── guides/             问答脚本的原稿，按书分文件夹（bx1/ bx2/ xx1/ xx2/ exams/ review/）
 │   └── insert_guides.py   把原稿插进 content 里对应题目的「**问答脚本**」块
 ├── assets/             题图、解析配图、动画（按书分文件夹，md 里用 assets/... 引用）

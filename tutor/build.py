@@ -226,6 +226,19 @@ def build_book(book):
         ready[cid] = (meta, questions)
         print(f"  [{book['id']}] {path.name}: {len(questions)} 题")
 
+    # 可选的题图说明（figures.txt，一行一题）：对着原图写的文字，问答页和图片一起发给 AI，答案页不显示
+    figures_path = root / "figures.txt"
+    if figures_path.exists():
+        for line in figures_path.read_text(encoding="utf8").splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            key, text = [p.strip() for p in line.split(" | ", 1)]
+            cid, no = key.split("/")
+            question = next((q for q in ready[cid][1] if q["no"] == int(no)), None) if cid in ready else None
+            if not question or "<figure" not in question.get("stem", ""):
+                raise SystemExit(f"{book['id']}：figures.txt 里的 {key} 没有对应的题图")
+            question["fig"] = html.escape(text, quote=False)
+
     chapters = []
     for cid, title in order:
         group = groups.get(cid) or (GROUP.match(title).group(1) if GROUP.match(title) else "")

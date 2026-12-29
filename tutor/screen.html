@@ -196,7 +196,7 @@
 
   <div class="overlay" id="zoom" hidden><img alt=""></div>
 
-  <script src="data.js?v=0181b910"></script>
+  <script src="data.js?v=91db6074"></script>
   <script src="assets/exams/releases.js?v=1"></script>
   <script defer src="/vendor/katex-0.16.11/katex.min.js"
           integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
@@ -290,9 +290,10 @@
       return [
         `【题图】随这份说明附了 ${n} 张图片，依次是题目里标的“附图 1”到“附图 ${n}”，学生的屏幕上也有这些图。`,
         "- 讲到图时，说清看哪张图的哪个位置、那里画了什么，例如“看乙图里 b 端那根线”。对学生用图上原有的名字（图甲、图 2、a 端），不要说“附图”。",
-        "- 图里的读数、方向、位置关系一律以【标准答案】【完整解析】为准。你自己看图得到的结果和解析不一致时，按解析讲。",
-        "- 学生问图上画的东西（哪一极朝上、线从哪一侧绕、点在哪一格）：看图直接回答他，再回到这道题。只有这正是要他自己读出的结果时，才请他先说。",
-        "- 解析没写、你看图也看不清的细节：直说这里你看不清，请学生说说他看到什么，不要猜。"
+        ...(q.fig ? [`【题图说明】（对着原图写好、核对过）${plainText(q.fig)}`] : []),
+        `- 图里的读数、方向、位置关系一律以${q.fig ? "【题图说明】" : ""}【标准答案】【完整解析】为准。你自己看图得到的结果和它们不一致时，按它们讲。`,
+        `- 学生问图上画的东西（哪一极朝上、线从哪一侧绕、点在哪一格）：${q.fig ? "照【题图说明】和图" : "看图"}直接回答他，再回到这道题。`,
+        "- 说明和解析都没写、你看图也看不清的细节：直说这里你看不清，请学生说说他看到什么，不要猜。"
       ];
     }
     const COMMON_RULES = [
