@@ -23,13 +23,14 @@ SCREEN = ROOT / "screen.html"  # 单题问答页（网站上是 /tutor/）
 # 一本书 = 一个内容目录（里面放 chapters.txt 和 topics/*.md）。
 # slug 是网址里的书名：/answers/b1/ 对答案，/answers/b1/solution/ 看解析，/tutor/#b1/k05/3 单题问答。
 BOOKS = [
-    {"id": "olympiad3", "slug": "olympiad3", "title": "第三章 运动和力的关系（学生讲义）", "dir": "content/olympiad3"},
+    {"id": "review", "slug": "review", "title": "学考复习", "dir": "content/review"},
+    # hidden：答案页目录里不再列出，内容保留
+    {"id": "olympiad3", "slug": "olympiad3", "title": "第三章 运动和力的关系（学生讲义）", "dir": "content/olympiad3", "hidden": True},
     {"id": "bx1", "slug": "b1", "title": "必修一作业本", "dir": "content/bx1"},
     {"id": "bx2", "slug": "b2", "title": "必修二作业本", "dir": "content/bx2"},
     {"id": "xx1", "slug": "x1", "title": "选修一作业本", "dir": "content/xx1"},
     {"id": "xx2", "slug": "x2", "title": "选修二作业本", "dir": "content/xx2"},
     {"id": "exams", "slug": "exam", "title": "考试讲评", "dir": "content/exams"},
-    {"id": "review", "slug": "review", "title": "学考复习", "dir": "content/review"},
 ]
 
 # ---------------------------------------------------------------- markdown
@@ -255,6 +256,8 @@ def build_book(book):
         if cid not in dict(order):
             raise SystemExit(f"{book['id']}：锁定试卷 {cid} 不在 chapters.txt 里")
     out = {"id": book["id"], "slug": book["slug"], "title": book["title"], "chapters": chapters}
+    if book.get("hidden"):
+        out["hidden"] = True
     return out
 
 
