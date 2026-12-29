@@ -108,3 +108,27 @@ test('health reports the configured model', async () => {
   const res = await call('/health');
   assert.deepEqual(await res.json(), { ok: true, service: 'p-ai-tutor', configured: true, model: 'deepseek-flash' });
 });
+
+test('sends the question figures to DeepSeek inside the system message', async () => {
+  const { call } = setup();
+  let sent;
+  globalThis.fetch = async (url, init) => {
+    sent = JSON.parse(init.body);
+    return Response.json({ model: 'deepseek-flash', choices: [{ message: { content: '看乙图。' } }] });
+  };
+  const url = 'data:image/jpeg;base64,/9j/4AAQ==';
+  const res = await call('/api/chat', chat({ images: [url] }));
+  assert.equal(res.status, 200);
+  assert.deepEqual(sent.messages[0].content, [
+    { type: 'text', text: '你是物理老师。' },
+    { type: 'image_url', image_url: { url } },
+  ]);
+  assert.equal(sent.messages[1].content, '为什么球会下网？');
+});
+
+test('rejects images that are not small inline pictures', async () => {
+  const { call } = setup();
+  globalThis.fetch = async () => { throw new Error('must not be called'); };
+  assert.equal((await call('/api/chat', chat({ images: ['https://example.com/a.png'] }))).status, 400);
+  assert.equal((await call('/api/chat', chat({ images: Array(7).fill('data:image/png;base64,AAAA') }))).status, 400);
+});

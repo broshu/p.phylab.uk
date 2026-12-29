@@ -3,10 +3,12 @@
 
 import { ADMIN_PAGE, loginPage } from './admin-page.js';
 
-const MAX_REQUEST_BYTES = 96 * 1024;
+const MAX_REQUEST_BYTES = 3 * 1024 * 1024;
+const MAX_IMAGES = 6;
+const MAX_IMAGE_CHARS = 700 * 1024;
 const MAX_QUESTION_CHARS = 1000;
 const MAX_MESSAGE_CHARS = 60000;
-const MAX_HISTORY_MESSAGES = 12;
+const MAX_HISTORY_MESSAGES = 20;
 const MAX_RESPONSE_BYTES = 96 * 1024;
 const PROVIDER_TIMEOUT_MS = 30000;
 const PAGE_SIZE = 25;
@@ -90,6 +92,28 @@ function normalizeMessages(value, question) {
   return [system, ...history.slice(-MAX_HISTORY_MESSAGES)];
 }
 
+/** 题图：前端缩小后的 JPEG/PNG/WebP（base64 data URL），附在系统消息里给 AI 看。 @param {unknown} value */
+function normalizeImages(value) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > MAX_IMAGES) throw new HttpError(400, 'Invalid images.');
+  for (const url of value) {
+    if (typeof url !== 'string' || url.length > MAX_IMAGE_CHARS || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(url)) {
+      throw new HttpError(400, 'Invalid images.');
+    }
+  }
+  return value;
+}
+
+/** @param {{ role: string, content: string }[]} messages @param {string[]} images */
+function withImages(messages, images) {
+  if (!images.length) return messages;
+  const [system, ...rest] = messages;
+  return [
+    { role: 'system', content: [{ type: 'text', text: system.content }, ...images.map((url) => ({ type: 'image_url', image_url: { url } }))] },
+    ...rest,
+  ];
+}
+
 /** @param {any} body */
 function normalizeRequest(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'Invalid request body.');
@@ -105,6 +129,7 @@ function normalizeRequest(body) {
     sessionId,
     context: normalizeContext(body.context),
     messages: normalizeMessages(body.messages, question),
+    images: normalizeImages(body.images),
   };
 }
 
@@ -147,7 +172,7 @@ async function readLimitedText(body, limit) {
 }
 
 /**
- * @param {{ messages: { role: string, content: string }[] }} input
+ * @param {{ messages: { role: string, content: string }[], images: string[] }} input
  * @param {ReturnType<typeof settings>} config
  * @param {Record<string, any>} env
  * @returns {Promise<{ answer: string, model: string }>} model 是 DeepSeek 实际报告的模型，记进 D1 方便研究核对版本
@@ -160,7 +185,7 @@ async function askProvider(input, config, env) {
     response = await fetch(`${config.apiBaseUrl}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: config.model, stream: false, messages: input.messages }),
+      body: JSON.stringify({ model: config.model, stream: false, messages: withImages(input.messages, input.images) }),
       signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
     });
   } catch (error) {
