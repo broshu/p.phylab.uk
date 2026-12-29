@@ -12,7 +12,7 @@ import html
 import json
 import re
 import struct
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -278,7 +278,7 @@ def main():
     books = [build_book(b) for b in BOOKS]
     chapters = [c for b in books for c in b["chapters"]]
 
-    built = datetime.now().strftime("%Y-%m-%d %H:%M")
+    built = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     data = {"built": built, "books": books}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     OUT.write_text(
