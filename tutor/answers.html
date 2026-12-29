@@ -763,7 +763,7 @@
       // 有题干和问答脚本的题才能问答
       const ask = el("ask");
       ask.hidden = !(q.stem && q.guide);
-      ask.href = `/tutor/${trial}#${currentBook().slug}/${ch.id}/${q.no}`;
+      ask.href = `/tutor/#${currentBook().slug}/${ch.id}/${q.no}`;
 
       const box = el("solution");
       box.innerHTML = q.html;
@@ -918,15 +918,13 @@
     // 网址：/answers/b1/ 对答案（默认），/answers/b1/solution/ 看解析；章节、题号放在 # 后面，如 /answers/b1/solution/#k05/3。
     // 每本书的文件夹由 scripts/build-site.mjs 生成；本地直接打开 answers.html 时只改 # 部分。
     const onSite = location.pathname.startsWith("/answers");
-    // 新版提示词试用（?new=1）：带着它进出问答页
-    const trial = new URLSearchParams(location.search).has("new") ? "?new=1" : "";
 
     function pageUrl({ view = state.view, chapter = state.chapter, question = state.question } = {}) {
       const book = currentBook();
       let path = location.pathname;
       if (onSite) path = book ? `/answers/${book.slug}/${view === "solution" ? "solution/" : ""}` : "/answers/";
       const hash = chapter ? `#${chapter}${question ? "/" + question : ""}` : "";
-      return path + trial + hash;
+      return path + hash;
     }
 
     function syncUrl() {
