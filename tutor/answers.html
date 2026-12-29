@@ -196,6 +196,22 @@
 
     .answer-key[hidden] { display: none; }
 
+    /* 这道题的「问答」：看完解析还不会，点开新页面只问这一题 */
+    .ask-btn {
+      padding: 6px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+    .ask-btn[hidden] { display: none; }
+    .ask-btn:hover { background: #333; }
+    .ask-btn:focus-visible { outline: 2px solid #167d8d; outline-offset: 2px; }
+    .answer-key[hidden] + .ask-btn { margin-left: auto; }
+
     .answer-block {
       margin: 16px 0 4px;
       padding: 12px 16px;
@@ -462,7 +478,6 @@
       <div class="modes" role="group" aria-label="页面模式">
         <button type="button" class="mode" id="mode-key" aria-pressed="true">对答案</button>
         <button type="button" class="mode" id="mode-solution" aria-pressed="false">看解析</button>
-        <a class="mode" id="mode-tutor" href="/tutor/" title="到大屏问答，问当前这节（选了题就问这道题）">问答</a>
       </div>
     </div>
 
@@ -497,6 +512,7 @@
         <span class="crumb" id="crumb"></span>
         <span class="badge" id="badge"></span>
         <span class="answer-key">答案 <b id="key"></b></span>
+        <a class="ask-btn" id="ask" target="_blank" rel="opener" title="没看懂？就这道题问 AI（新页面打开）" hidden>问答</a>
       </div>
       <div class="solution" id="solution"></div>
       <div class="nav">
@@ -744,6 +760,11 @@
       keyWrap.hidden = !inHead;
       el("key").textContent = inHead ? q.answer : "";
 
+      // 有题干和问答脚本的题才能问答
+      const ask = el("ask");
+      ask.hidden = !(q.stem && q.guide);
+      ask.href = `/tutor/${trial}#${currentBook().slug}/${ch.id}/${q.no}`;
+
       const box = el("solution");
       box.innerHTML = q.html;
       if (!inHead) {
@@ -897,28 +918,19 @@
     // 网址：/answers/b1/ 对答案（默认），/answers/b1/solution/ 看解析；章节、题号放在 # 后面，如 /answers/b1/solution/#k05/3。
     // 每本书的文件夹由 scripts/build-site.mjs 生成；本地直接打开 answers.html 时只改 # 部分。
     const onSite = location.pathname.startsWith("/answers");
+    // 新版提示词试用（?new=1）：带着它进出问答页
+    const trial = new URLSearchParams(location.search).has("new") ? "?new=1" : "";
 
     function pageUrl({ view = state.view, chapter = state.chapter, question = state.question } = {}) {
       const book = currentBook();
       let path = location.pathname;
       if (onSite) path = book ? `/answers/${book.slug}/${view === "solution" ? "solution/" : ""}` : "/answers/";
       const hash = chapter ? `#${chapter}${question ? "/" + question : ""}` : "";
-      return path + hash;
-    }
-
-    // 「问答」跳到大屏问答：/tutor/#b1/k05/3（选了题就是这道题，否则是这一节）
-    function tutorUrl() {
-      const book = currentBook();
-      if (!book) return "/tutor/";
-      const parts = [book.slug];
-      if (state.chapter) parts.push(state.chapter);
-      if (state.chapter && state.question && state.view === "solution") parts.push(state.question);
-      return "/tutor/#" + parts.join("/");
+      return path + trial + hash;
     }
 
     function syncUrl() {
       history.replaceState(null, "", pageUrl());
-      el("mode-tutor").href = tutorUrl();
     }
 
     function selectBook(id) {
@@ -969,13 +981,26 @@
 
       const no = Number(questionNo);
       state.question = ch && ch.questions.some((item) => item.no === no) ? no : null;
+      if (!ch && book && book.chapters.some((c) => c.id === chapterId && c.sealed)) pending = { book: book.id, chapter: chapterId, no };
 
       resetDirectory();
       renderBooks(); renderChapters(); renderQuestions();
       setView(parts[1] === "solution" ? "solution" : "key");
     }
 
-    window.addEventListener("exam-release-updated", () => { renderChapters(); renderQuestions(); renderSolution(); });
+    // 定时开放的试卷要等解锁后才有题目：解锁好了再回到网址里指定的那道题
+    let pending = null;
+    window.addEventListener("exam-release-updated", () => {
+      const ch = pending && !state.chapter && state.book === pending.book && currentBook().chapters.find((c) => c.id === pending.chapter);
+      if (ch && ch.ready && !ch.sealed) {
+        state.chapter = ch.id;
+        state.question = ch.questions.some((q) => q.no === pending.no) ? pending.no : null;
+        pending = null;
+        resetDirectory();
+        renderChapters(); renderQuestions(); setView(state.view);
+        return;
+      }
+      renderChapters(); renderQuestions(); renderSolution(); });
     boot();
     // 按钮条贴到顶部时加一条分隔线
     new IntersectionObserver(([e]) => el("modebar").classList.toggle("stuck", e.intersectionRatio < 1), { threshold: [1], rootMargin: "-1px 0px 0px 0px" }).observe(el("modebar"));
