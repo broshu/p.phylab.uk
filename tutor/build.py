@@ -23,13 +23,12 @@ SCREEN = ROOT / "screen.html"  # 单题问答页（网站上是 /tutor/）
 # 一本书 = 一个内容目录（里面放 chapters.txt 和 topics/*.md）。
 # slug 是网址里的书名：/answers/b1/ 对答案，/answers/b1/solution/ 看解析，/tutor/#b1/k05/3 单题问答。
 BOOKS = [
-    {"id": "olympiad3", "slug": "olympiad3", "title": "第三章 运动和力的关系（学生讲义）", "dir": "content/olympiad3", "mode": "explain"},
+    {"id": "olympiad3", "slug": "olympiad3", "title": "第三章 运动和力的关系（学生讲义）", "dir": "content/olympiad3"},
     {"id": "bx1", "slug": "b1", "title": "必修一作业本", "dir": "content/bx1"},
     {"id": "bx2", "slug": "b2", "title": "必修二作业本", "dir": "content/bx2"},
     {"id": "xx1", "slug": "x1", "title": "选修一作业本", "dir": "content/xx1"},
     {"id": "xx2", "slug": "x2", "title": "选修二作业本", "dir": "content/xx2"},
-    # mode=explain：学生手上已有答案，大屏 AI 不隐藏答案，改为解释学生提出的问题
-    {"id": "exams", "slug": "exam", "title": "考试讲评", "dir": "content/exams", "mode": "explain"},
+    {"id": "exams", "slug": "exam", "title": "考试讲评", "dir": "content/exams"},
     {"id": "review", "slug": "review", "title": "学考复习", "dir": "content/review"},
 ]
 
@@ -175,7 +174,7 @@ def parse_topic(path):
 
         after = body[a.end():]
         after = re.sub(r"^\s*\*\*解析\*\*\s*", "", after, count=1)
-        # 可选的「**问答脚本**」块（guides/ 里写好、insert_guides.py 插入）：给大屏 AI 用的提问路线，答案页不显示
+        # 可选的「**问答脚本**」块（guides/ 里写好、insert_guides.py 插入）：给问答页 AI 的讲解参考，答案页不显示
         guide = None
         g = re.search(r"\n\*\*问答脚本\*\*\s*\n", after)
         if g:
@@ -191,7 +190,7 @@ def parse_topic(path):
             "html": md_to_html(after),
         }
         # 可选的题干：「**答案：**」上方的「**题目**」块（extract_stems.py 从作业本 docx 提取）。
-        # 答案页不显示它，大屏问答页（screen.html）用它出题。
+        # 答案页不显示它，问答页（screen.html）用它显示题目。
         stem = re.match(r"\s*\*\*题目\*\*\s*\n(.*)", body[:a.start()], re.S)
         if stem and stem.group(1).strip():
             question["stem"] = md_to_html(stem.group(1).strip())
@@ -256,8 +255,6 @@ def build_book(book):
         if cid not in dict(order):
             raise SystemExit(f"{book['id']}：锁定试卷 {cid} 不在 chapters.txt 里")
     out = {"id": book["id"], "slug": book["slug"], "title": book["title"], "chapters": chapters}
-    if book.get("mode"):
-        out["mode"] = book["mode"]
     return out
 
 

@@ -112,9 +112,6 @@
     .answer-block { margin: 16px 0 4px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fafaf8; font-size: 15px; overflow-x: auto; }
     .answer-block b { margin-right: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
 
-    .rail { display: flex; gap: 5px; }
-    .rail i { width: 26px; height: 5px; border-radius: 99px; background: var(--line); }
-    .rail i.on { background: var(--ink); }
     .done-tag { margin-left: auto; color: var(--ink); font-weight: 600; }
 
     .log { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px; }
@@ -177,14 +174,13 @@
         <div class="panel-head"><span id="crumb"></span><span class="badge" id="badge"></span></div>
         <div class="problem" id="problem">
           <div class="stem" id="stem"></div>
-          <div class="answer-block" id="key" hidden></div>
+          <div class="answer-block" id="key"></div>
         </div>
       </article>
       <section class="panel" aria-label="问答">
         <div class="panel-head">
-          <span id="steps-label">思路进度</span>
-          <div class="rail" id="rail" aria-hidden="true"></div>
-          <span class="done-tag" id="done-tag" hidden>这道题你想明白了</span>
+          <span>哪里没看懂，就问哪里</span>
+          <span class="done-tag" id="done-tag" hidden>这道题你弄懂了</span>
         </div>
         <div class="log" id="log" aria-live="polite"></div>
         <div class="answer-zone" id="answer-zone">
@@ -216,7 +212,7 @@
 
     const data = window.HOMEWORK_DATA || { books: [] };
     const $ = (id) => document.getElementById(id);
-    const state = { book: null, chapter: null, question: null, messages: [], steps: 3, step: 0, busy: false, session: "", finished: false, token: 0 };
+    const state = { book: null, chapter: null, question: null, messages: [], busy: false, session: "", token: 0 };
 
     // ------------------------------------------------------------ 工具
 
@@ -281,21 +277,12 @@
       const bytes = crypto.getRandomValues(new Uint8Array(12));
       return "screen-" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     }
-    // 考试讲评这类书（mode=explain）：学生手上已有答案，AI 不藏答案，专门解释学生问的地方
-    const explain = () => !!(state.book && state.book.mode === "explain");
-
     // 只有带题干和问答脚本的题能问答：AI 照着老师写好的脚本问，不容易出错。答案页的「问答」按钮用同样的条件。
     const ready = (q) => q.stem && q.guide;
 
-    // 进度条的格数 = 问答脚本「提问路线」的步数
-    function stepsIn(guide) {
-      const n = (guide.match(/^\d+\.\s*问/gm) || []).length;
-      return Math.min(12, Math.max(2, n || 3));
-    }
-
     // ------------------------------------------------------------ 提示词
 
-    const systemPrompt = (q) => (explain() ? explainPrompt(q) : guidePrompt(q));
+    // 答案和解析都是公布的，学生看过解析还没懂才来问：不藏答案，弄清他卡在哪里，只讲那一点。
 
     function figureRules(q) {
       const n = figureCount(q);
@@ -316,22 +303,22 @@
     ];
     const titleOf = (q) => `${state.book.title} ${state.chapter.title} ${state.book.id === "olympiad3" ? q.section : `第 ${q.no} 题`}（${q.type || "题目"}）`;
 
-    function explainPrompt(q) {
+    function systemPrompt(q) {
       return [
-        "你是一位耐心的高中物理老师，在教室的触摸大屏上给一名高中生答疑。这是一道考过的题，学生已经有标准答案和解析。你的任务是弄清他哪里没懂，把那一点讲明白。学生用手指点选项或手写提问。",
+        "你是一位耐心的高中物理老师，在网页上给一名高中生答疑。这道题的标准答案和解析都已公布，学生看过解析，还有地方没懂，才来问你。你的任务是弄清他哪里没懂，把那一点讲明白。学生点选项或打字提问。",
         "题目已经由老师解完。你不要重新解题，不要怀疑或改动标准答案和解析里的数值。",
         "",
         "【怎么回答】",
-        "1. 学生没说清哪里不懂（“不懂”“怎么做”，或刚选了这道题）：先不讲，用一句话问他卡在哪个选项、哪一问或哪一步，把最可能的疑点放进选项，优先取自【答疑脚本】的“学生常问”。",
-        "2. 学生问得具体：第一句就回答他问的那件事，再讲“为什么”。可以说出正确选项、数值和推导，每次只讲一个关键环节。“学生常问”里有对应的问题，就用那里的讲法。",
+        "1. 学生没说清哪里不懂（“不懂”“怎么做”，或刚选了这道题）：先不讲，用一句话问他卡在哪个选项、哪一问或哪一步，把最可能的疑点放进选项，优先取自【答疑脚本】的“学生常问”或“常见错误”；没有就取解析里最难的一两步。",
+        "2. 学生问得具体：第一句就回答他问的那件事，再讲“为什么”。可以说出正确选项、数值和推导，每次只讲一个关键环节。“学生常问”里有对应的问题，就用那里的讲法。他要从头讲，就按解题顺序一次讲一步。",
         "3. 学生说出自己的算法或想法：先和【完整解析】对照。对，就说对在哪里；不对，就指出从哪一步开始错、为什么，再给正确的理由。不要先夸后改，不要只说“你错了”。",
         "4. 同一点讲过一次他还不懂：换一种讲法（换个角度、举个生活例子，或代入具体数值），不要重复原话。",
         "5. 学生指出参考答案的笔误或不严密处，脚本里也提到：承认，并说清正确写法。",
         "6. 每次讲完，用一个很短的问题确认他懂了没有，例如判断一个相关选项、说出下一步。",
-        "7. 学生说都懂了：用一句话点出这类题的方法（参考“方法一句话”），然后结束，不再提问。",
+        "7. 学生说都懂了：用一句话点出这类题的方法（参考“方法一句话”或“总结句”），然后结束，不再提问。",
         "",
         "【写法】",
-        "- 给学生看的话 1～4 句，不超过 120 个字，大屏上字很大。",
+        "- 给学生看的话 1～4 句，不超过 120 个字。",
         ...COMMON_RULES,
         "",
         ...figureRules(q),
@@ -340,13 +327,13 @@
         titleOf(q),
         plainText(q.stem, true),
         "",
-        "【标准答案】（学生手上也有）",
+        "【标准答案】（学生已经看过）",
         plainText(`<p>${q.answer}</p>`),
         "",
-        "【完整解析】（学生手上也有）",
+        "【完整解析】（学生已经看过）",
         plainText(q.html),
         "",
-        "【答疑脚本】（老师写的讲解参考）",
+        "【答疑脚本】（老师写的讲解参考。里面如有“提问路线”，那是这道题的关键步骤和每步的结论，用来找学生卡在哪一步、怎么讲，不要照着从头一步步提问）",
         q.guide,
         "",
         "【输出格式】每次都严格按这个顺序写，不多写别的：",
@@ -366,73 +353,15 @@
       ].join("\n");
     }
 
-    function guidePrompt(q) {
-      return [
-        "你是一位耐心的高中物理老师，在教室的触摸大屏上，用一个接一个的小问题陪一名高中生想明白一道题。学生用手指点选项或手写回答。",
-        "题目已经由老师解完。你不要重新解题，不要怀疑或改动标准答案和解析里的数值。",
-        "",
-        "【怎么带】",
-        "1. 按【问答脚本】的“提问路线”一步一步问，每次只问一个问题。每一步的“期望”是学生这一步该说出的内容。",
-        "2. 先判断，再回应：把学生的回答和这一步的“期望”、和【完整解析】逐项对照，看数值、单位、方向、正负号和理由。写法不同但意思相同（等价变形、单位换算、有效数字不同）算对。",
-        "3. 全对：用半句话说他对在哪里，然后问下一步。只对一部分：说清哪部分对，再问没对的那部分。不对：不要说“对”，也不要只说“错了”，用脚本里对应的“追问”让他自己发现；脚本里没有，就问一个更基础的小问题。",
-        "4. 学生要提示或说不会：只给当前这一步的提示，第一次提示概念，第二次提示公式或规律。",
-        "5. 同一步连续两次没答对或说不会：不要再问同样的问题。用一两句话把这一步的道理讲清楚，只讲这一步，然后问下一步。如果这一步就是最后的结果，就把式子列好，让他自己代入算。",
-        "6. 学生一次说出了后面几步，而且是对的：承认他走到了哪里，直接问还没说到的那一步，不要退回去重问。",
-        "7. 学生另外问了一个问题，或想先看后面的某一问：先用一句话回答他问的，再回到当前这一步；他要跳到哪一问，就从那一问对应的步骤开始带。",
-        "8. 不直接说出最终选项、最终数值和完整解题过程。学生直接要答案时，也只给更具体的一层提示。",
-        "9. 学生自己说出最终答案后：确认他做对了，请他用一句话总结这类题的方法。他总结完，你结合脚本的“总结句”简短点评，然后结束，不再提问。",
-        "",
-        "【写法】",
-        "- 给学生看的话 1～3 句，不超过 90 个字，大屏上字很大。",
-        "- 第一次开口：用半句话说从哪里看起，接着就问第一步的问题。",
-        ...COMMON_RULES,
-        "",
-        ...figureRules(q),
-        "",
-        "【题目】",
-        titleOf(q),
-        plainText(q.stem, true),
-        "",
-        "【标准答案】（只给你看，不要直接告诉学生）",
-        plainText(`<p>${q.answer}</p>`),
-        "",
-        "【完整解析】（只给你看）",
-        plainText(q.html),
-        "",
-        "【问答脚本】（老师写的提问路线，照着走）",
-        q.guide,
-        "",
-        "【输出格式】每次都严格按这个顺序写，不多写别的：",
-        "① 回应学生的话。",
-        "② 你要学生回答的那一个问题，单独一行，写在 @@选项 之前。每次都必须有这一行。",
-        "③ 单独一行 @@选项",
-        "④ 3～4 行选项，每行以“- ”开头，都是对②那个问题的回答，第一人称，不超过 22 个字，不加引号：只有一条是对的，一到两条取自脚本的“常见错误”，明显不同于对的那条；对的那条不要总放第一；最后一条固定写“不确定，给我一点提示”。",
-        `⑤ 最后一行 @@步骤 k/${state.steps}，k 是学生已经走完提问路线的几步，刚开始是 0，只增不减。`,
-        "⑤ 之后不能再有任何文字。学生总结完、整道题结束时，不写③④⑤，改写一行 @@完成。",
-        "下面是另一道题的示例，只示范格式：",
-        "对，电梯向上加速，合力就向上。",
-        "那支持力和重力相比，哪个大？",
-        "@@选项",
-        "- 两个力一样大",
-        "- 支持力大于重力",
-        "- 重力大于支持力",
-        "- 不确定，给我一点提示",
-        "@@步骤 1/4"
-      ].join("\n");
-    }
-
     // 读 AI 的回答：只把“- ”开头的行当选项；写到选项或步骤后面的话挪回正文，免得问题被吃掉
     function parseReply(raw) {
       const finished = /@@\s*完成/.test(raw);
-      let step = null;
       const talk = [];
       const late = [];
       let options = [];
       let part = "talk";
       for (const line of raw.replace(/\r/g, "").split("\n")) {
         const t = line.trim();
-        const sm = t.match(/^@@\s*步骤\s*(\d+)\s*(?:\/\s*\d+)?\s*(.*)$/);
-        if (sm) { step = parseInt(sm[1], 10); part = "after"; if (sm[2] && !/^（/.test(sm[2])) late.push(sm[2]); continue; }
         if (/^@@\s*选项/.test(t)) { part = "options"; continue; }
         if (/^@@/.test(t)) { part = "after"; continue; }
         if (!t) { if (part === "talk") talk.push(""); continue; }
@@ -442,8 +371,8 @@
         else late.push(t);
       }
       options = [...new Set(options)].filter(Boolean).slice(0, 4);
-      if (!options.length) options = explain() ? ["还有一点没懂，再讲细一点", "懂了，没有别的问题了"] : ["不确定，给我一点提示"];
-      return { text: [...talk, ...late].join("\n").trim(), options, step, finished };
+      if (!options.length) options = ["还有一点没懂，再讲细一点", "懂了，没有别的问题了"];
+      return { text: [...talk, ...late].join("\n").trim(), options, finished };
     }
 
     // 宽屏滚对话框；手机上整页滚动，学生开口以后才跟着滚，免得一进来就跳过题目
@@ -496,17 +425,6 @@
       state.busy = on;
       for (const b of document.querySelectorAll(".choice, #write button")) b.disabled = on;
       setThinking(on);
-    }
-
-    function renderRail() {
-      const rail = $("rail");
-      rail.replaceChildren();
-      for (let i = 0; i < state.steps; i++) {
-        const dot = document.createElement("i");
-        if (i < state.step || state.finished) dot.className = "on";
-        rail.append(dot);
-      }
-      $("done-tag").hidden = !state.finished;
     }
 
     function renderChoices(options) {
@@ -582,10 +500,8 @@
         state.messages.push({ role: "assistant", content: raw });
         const reply = parseReply(raw);
         setBusy(false);
-        addMessage("ai", reply.text || "我们换个角度：你觉得这道题的关键量是哪一个？");
-        if (reply.step !== null) state.step = Math.min(state.steps, Math.max(state.step, reply.step));
-        state.finished = reply.finished;
-        renderRail();
+        addMessage("ai", reply.text || "你是哪一步没看懂？");
+        $("done-tag").hidden = !reply.finished;
         renderChoices(reply.finished ? [] : reply.options);
         // 选项出来后对话区会变矮，等排版完成再滚到底，免得 AI 的问题被挡住
         requestAnimationFrame(scrollDown);
@@ -612,16 +528,9 @@
       state.token += 1;
       setBusy(false);
       state.session = newSession();
-      state.steps = stepsIn(q.guide);
-      state.step = 0;
-      state.finished = false;
       state.messages = [{ role: "system", content: systemPrompt(q) }];
-      const ex = explain();
-      $("steps-label").textContent = ex ? "答疑：答案已公布，哪里不懂问哪里" : "思路进度";
-      $("rail").hidden = ex;
-      $("done-tag").textContent = ex ? "这道题你弄懂了" : "这道题你想明白了";
-      $("key").hidden = !ex;
-      $("key").innerHTML = ex ? `<b>答案</b>${q.answer}` : "";
+      $("key").innerHTML = `<b>答案</b>${q.answer}`;
+      $("done-tag").hidden = true;
 
       const name = state.book.id === "olympiad3" ? q.section : `第 ${q.no} 题`;
       $("crumb").textContent = [state.book.title, state.chapter.title, name].join(" · ");
@@ -636,14 +545,13 @@
       const keepPlace = ["xx1", "bx2", "review"].includes(state.book.id) || state.chapter.id === "s04";
       if (firstList && (!keepPlace || (state.chapter.id === "s04" && /选/.test(q.type)))) $("stem").querySelectorAll("figure").forEach((f) => firstList.before(f));
       typeset($("stem"));
-      if (ex) typeset($("key"));
+      typeset($("key"));
       $("problem").scrollTop = 0;
       $("log").replaceChildren();
       $("choices").replaceChildren();
-      renderRail();
       $("wait").hidden = true;
       $("talk").hidden = false;
-      send(ex ? "老师好，我选了这道题。答案和解析我已经有了，想问问没看懂的地方。" : "老师好，我选了这道题，我们开始吧。", { silent: true });
+      send("老师好，这道题的答案和解析我看过了，还有没看懂的地方想问。", { silent: true });
     }
 
     // ------------------------------------------------------------ 按钮
