@@ -524,7 +524,7 @@
     // 进度条的格数 = 问答脚本「提问路线」的步数
     function stepsIn(guide) {
       const n = (guide.match(/^\d+\.\s*问/gm) || []).length;
-      return Math.min(7, Math.max(2, n || 3));
+      return Math.min(NEW ? 12 : 7, Math.max(2, n || 3));
     }
 
     function explainPrompt(q) {
