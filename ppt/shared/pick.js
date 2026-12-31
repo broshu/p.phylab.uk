@@ -1,7 +1,7 @@
 // 课堂抽人：所有网页课件共用这一个文件。课件末尾只有一行引用，改这里，引用它的课件一起更新：
 //   <script async src="https://p.phylab.uk/ppt/shared/pick.js"></script>
 // 图标在笔的上面。点一下：抽中的人半透明大字显示在屏幕中间，右上角竖排 3 个名字和各自的倍率，1 秒后一起消失。没有弹窗和动画。
-// 规则（他 2026-12-31 定的）：每抽一次随机闪 3 个名字，闪到一次倍率乘 10：×1、×10、×100，×100 封顶。没被抽中就一直留着，被抽中就回到 ×1，这一次也不闪他。抽人时每人的机会按倍率算。
+// 规则（他 2026-12-31 定的）：每抽一次随机闪 3 个名字，闪到一次倍率乘 10：×1、×10、×100、×1000……不封顶。没被抽中就一直留着，被抽中就回到 ×1，这一次也不闪他。抽人时每人的机会按倍率算。
 // 这份文件没载入（断网）时只是没有抽人图标，课件和笔不受影响。#check 和 #sheet 里不启用。
 // 名单只写姓名。加一个班就在 ROSTERS 里加一行，姓名用空格隔开。
 (function(){
@@ -12,7 +12,7 @@ var ROSTERS={
 '208':'陈伊晴 陈禹希 丁晨馨 丁艺涵 高沐馨 高周睿 黄月瑶 刘屹阳 马艺玲 牛子牧 沈诺言 沈熙涵 王伊琳 夏梓娴 郁妍 张栩潼 周蔓绮 陈成硕 陈灏 陈宇轩 程烨 程毅心 董思尧 傅之涵 管浩然 郭啸霖 何文曦 黄俊磊 江宇阳 马可 马宇轩 苗伟哲 潘思远 申傲 史沐歌 田海阳 王涵宇 王瑞泽 王异开 吴晨浩 熊睿泽 俞成 虞翼丞 张珈源 张忻冉 章周晋 周锐涵 朱夕林'
 };
 var HOT=3;              // 每次闪几个名字
-var TIMES=10,TOP=100;   // 闪到一次乘几、最高多少倍
+var TIMES=10;           // 闪到一次乘几
 var Z='wuwkdz',K={"103":"r9gvoyij5turk0ehewlqxnf7ls66e1aab5wyw40zdwhsq10j","208":"388pumf8bj6lan8mrne8nh3bxo9bybmn005a09hzbflunygx"};
 var ROUND=60*60*1000;   // 离上一次抽超过 60 分钟当作新的一节课，倍率清零
 var SHOW=1000;          // 显示多少毫秒
@@ -34,12 +34,12 @@ function load(c){var s=odds[c];try{s=JSON.parse(sessionStorage.getItem('pick:odd
  return s&&s.x&&Date.now()-s.t>=0&&Date.now()-s.t<ROUND?s.x:{}}
 function save(c,x){odds[c]={t:Date.now(),x:x};try{sessionStorage.setItem('pick:odds:'+c,JSON.stringify(odds[c]))}catch(e){}}
 function draw(c){var all=names(c),x=load(c),y={};
- all.forEach(function(n){if(x[n]>1)y[n]=Math.min(x[n],TOP)});   // 只记大于 1 的
+ all.forEach(function(n){if(x[n]>1)y[n]=x[n]});   // 只记大于 1 的
  var w=all.map(function(n,i){return(y[n]||1)*kv(c,i,n)}),r=Math.random()*w.reduce(function(a,b){return a+b},0),i=0;
  while(i<all.length-1&&(r-=w[i])>=0)i++;
  var who=all[i];delete y[who];
  var h=some(all.filter(function(n){return n!==who}),HOT);
- h.forEach(function(n){y[n]=Math.min((y[n]||1)*TIMES,TOP)});save(c,y);
+ h.forEach(function(n){y[n]=(y[n]||1)*TIMES});save(c,y);
  return{who:who,hot:h.map(function(n){return[n,y[n]]})}}
 
 // 放在笔的盒子 #pen-ui 里：笔开着时，点这里不会划线，也不会翻页
@@ -61,6 +61,7 @@ var css=document.createElement('style');css.textContent=
 '#pick-h span{display:flex;align-items:center;gap:.7vw}'+
 '#pick-h b{box-sizing:border-box;min-width:6.4vw;padding:.08em .4em;border-radius:.45em;text-align:center;text-shadow:none;font-size:2.2vw;background:#FFD9A8;color:#7A3A00}'+
 '#pick-h .top{font-size:3.1vw}#pick-h .top b{font-size:2.9vw;min-width:7.8vw;background:#E3001B;color:#fff}'+
+'#pick-h .max{font-size:3.7vw}#pick-h .max b{font-size:3.7vw;background:#8E0012;color:#FFE14D}'+
 'body.wp-sheet #pen-ui{display:none}';
 document.head.appendChild(css);
 function halo(r,c){return 'text-shadow:'+[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]].map(function(d){return 'calc('+r+'*'+d[0]+') calc('+r+'*'+d[1]+') 0 '+(c||'#fff')}).join()}   // 描边：浅色页面和照片上用白边，深色底上用深边
@@ -87,7 +88,7 @@ function dark(corner){var s=document.querySelector('#wp-stage .wp-on');if(!s)ret
  var full=[].some.call(s.querySelectorAll('img'),function(m){return m.offsetWidth>=s.offsetWidth*.9&&m.offsetHeight>=s.offsetHeight*.9&&(!corner||getComputedStyle(m).objectFit!=='contain')});if(full)return false;
  for(;s;s=s.parentElement){var c=(getComputedStyle(s).backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(c.length>=3&&c[3]!==0)return .299*c[0]+.587*c[1]+.114*c[2]<110}return false}
 // 大名字和 3 个名字一起出现，SHOW 毫秒后自己消失；不挡点击，显示着也能翻页、划线
-function show(p){nm.textContent=p.who;hot.innerHTML='';p.hot.forEach(function(h){var e=mk('span','',hot);e.textContent=h[0];if(h[1]>=TOP)e.className='top';mk('b','',e).textContent='×'+h[1]});
+function show(p){nm.textContent=p.who;hot.innerHTML='';p.hot.forEach(function(h){var e=mk('span','',hot);e.textContent=h[0];if(h[1]>=100)e.className=h[1]>100?'max':'top';mk('b','',e).textContent='×'+h[1]});
  nm.className=dark()?'dk':'';hot.className=dark(true)?'dk':'';
  nm.style.display='block';hot.style.display='flex';busy=setTimeout(function(){busy=0;nm.style.display=hot.style.display='none'},SHOW)}
 function go(){if(!cls)cls=choose();if(!cls){ask();return}var p=draw(cls);show(p);say(p.who)}
