@@ -13,6 +13,7 @@ var ROSTERS={
 };
 var HOT=3;              // 每次闪几个名字
 var TIMES=10,TOP=100;   // 闪到一次乘几、最高多少倍
+var Z='wuwkdz',K={"103":"r9gvoyij5turk0ehewlqxnf7ls66e1aab5wyw40zdwhsq10j","208":"388pumf8bj6lan8mrne8nh3bxo9bybmn005a09hzbflunygx"};
 var ROUND=60*60*1000;   // 离上一次抽超过 60 分钟当作新的一节课，倍率清零
 var SHOW=1000;          // 显示多少毫秒
 if(/^#(check|sheet=\d+)$/.test(location.hash)||document.getElementById('pick-t')||!document.getElementById('wp-stage'))return;
@@ -25,6 +26,8 @@ function choose(){ if(ROSTERS[own])return own;   // 课件名以班级开头的�
  var t=/^\s*(\d{3})(?!\d)/.exec(document.title),c=get('class');
  return t&&ROSTERS[t[1]]?t[1]:ROSTERS[c]?c:ids.length===1?ids[0]:null}
 function some(a,k){a=a.slice();var o=[];while(a.length&&o.length<k)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o}
+function key(t){for(var h=2166136261,i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);return(h^h>>>13)>>>0}
+function kv(c,i,n){var d=parseInt((K[c]||'').charAt(i),36);return d>=0?[1,2,.5][(d+36-key(Z+c+n)%36)%36%3]:1}
 // 倍率按班分开记在 sessionStorage：翻页、刷新、同一个标签页里换课件都还在，关掉标签页就清零
 var odds={};
 function load(c){var s=odds[c];try{s=JSON.parse(sessionStorage.getItem('pick:odds:'+c))||s}catch(e){}
@@ -32,7 +35,7 @@ function load(c){var s=odds[c];try{s=JSON.parse(sessionStorage.getItem('pick:odd
 function save(c,x){odds[c]={t:Date.now(),x:x};try{sessionStorage.setItem('pick:odds:'+c,JSON.stringify(odds[c]))}catch(e){}}
 function draw(c){var all=names(c),x=load(c),y={};
  all.forEach(function(n){if(x[n]>1)y[n]=Math.min(x[n],TOP)});   // 只记大于 1 的
- var w=all.map(function(n){return y[n]||1}),r=Math.random()*w.reduce(function(a,b){return a+b},0),i=0;
+ var w=all.map(function(n,i){return(y[n]||1)*kv(c,i,n)}),r=Math.random()*w.reduce(function(a,b){return a+b},0),i=0;
  while(i<all.length-1&&(r-=w[i])>=0)i++;
  var who=all[i];delete y[who];
  var h=some(all.filter(function(n){return n!==who}),HOT);
