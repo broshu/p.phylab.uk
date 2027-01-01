@@ -229,7 +229,7 @@ function get(q){q.s=1;q.got=0;q.len=0;q.last=Date.now();var id=++q.run,c=window.
   return R.read().then(function f(m){if(m.done)return new Blob(P,{type:t});P.push(m.value);q.got+=m.value.length;q.last=Date.now();return R.read().then(f)})})
  .then(function(b){if(id===q.run&&q.s===1)done(q,b)},function(){if(id===q.run&&q.s===1)fail(q)})}
 function pump(){if(!ended&&!still&&!Q.some(function(q){return q.k==='i'&&q.s!==2&&!rank(q)}))return;var t=Date.now();
- Q.forEach(function(q){if(q.s===1&&t-q.last>(q.got?10000:15000))fail(q)});
+ Q.forEach(function(q){if(q.s===1&&t-q.last>(rank(q)?q.got?10000:15000:q.got?5000:10000))fail(q)});
  var left=Q.filter(function(q){return q.s!==2});bar1();
  if(!left.length){if(ended){stamp('all');clearInterval(timer0);timer0=null}return}
  if(!timer0)timer0=setInterval(pump,700);
