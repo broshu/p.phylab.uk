@@ -7,6 +7,7 @@ p.phylab.uk 整个网站的 Worker（`/api/*` 除外，那部分是 `workers/p-a
 - **互动实验**：实验本身在 phylab.uk 仓库的 `labs/`（英文版）。本仓库只有列表 `games.json`；`/games/<slug>/` 由 Worker 301 跳转到 `https://phylab.uk/labs/<lab>/`。新增实验：先放进 phylab.uk 的 `labs/`，再在 `games.json` 加一行。
 - **仓库里的网页课件**：`ppt/<中文课件名>.html`，在 `ppt/links.json` 写一行英文网址名，推到 `main` 就上线，
   网址是 `/ppt/<英文名>/`，列表显示中文名。不会自动下架；要下架就从仓库删掉。单个文件不超过 25 MB。
+  课件用到的字体、图片、视频在 `ppt/assets/`（文件名是内容编号，课件在后台按页的顺序载入），和 .html 一起提交。
   英文名不要和上传的课件重复，重复时打开的是上传的那份。
 - **上传的课件**：pptx、pdf、视频、网页课件存在 R2 存储桶 `p-phylab-uk-courseware`，
   从 `p.phylab.uk/upload/` 上传。

@@ -2,7 +2,7 @@
 // 步骤：生成作业答案 → 复制网页 → 整理网址。互动实验在 phylab.uk 仓库，这里只有列表（games.json）。
 // 从 /upload/ 上传的课件存在 R2，由 Worker 直接提供；仓库 ppt/ 里的网页课件（.html）随网站一起发布。
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: "inherit" });
@@ -38,6 +38,9 @@ for (const file of ["answers.html", "screen.html", "data.js"]) {
 cpSync("tutor/assets", "_site/tutor/assets", { recursive: true });
 
 run("node", ["scripts/build-site.mjs", "_site"]);
+
+// 网页课件的字体和图片（ppt/assets/）：文件名是内容编号，内容变了名字就变，所以让浏览器一直留着，再开课件不用重新下载。
+writeFileSync("_site/_headers", "/ppt/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n");
 
 // Cloudflare 单个文件上限 25 MiB；超过的应该放 R2（用 /upload/ 上传）。
 const LIMIT = 25 * 1024 * 1024;

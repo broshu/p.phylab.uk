@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>load test</title><body style="margin:0;font:14px/1.5 monospace"><iframe id="f" style="width:960px;height:540px;border:0"></iframe><pre id="o">start</pre><script>
+// ?deck=load-test/new/&rate=50&lat=2000&jump=12&stall=3&times=1&sec=60&offat=秒
+const q=new URLSearchParams(location.search),g=(k,d)=>q.get(k)===null?d:q.get(k),o=document.getElementById('o'),f=document.getElementById('f'),L=[];
+const nap=t=>new Promise(r=>setTimeout(r,t));function say(x){L.push(x);o.textContent=L.join('\n')}
+(async()=>{const deck=g('deck'),html=await(await fetch('/ppt/'+deck+'?x=1')).text(),im=[...new Set([...html.matchAll(/data-src="([^"]+)"/g)].map(m=>m[1]))];
+ await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r));
+ const set=c=>new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=r;navigator.serviceWorker.controller.postMessage(c,[m.port2])});
+ const pick=k=>g(k,'').split(',').filter(Boolean).map(n=>im[n-1]),cfg={rate:+g('rate',50),lat:+g('lat',2000),stall:pick('stall'),times:+g('times',1),kill:pick('kill')};await set(cfg);
+ const t0=performance.now(),T=()=>((performance.now()-t0)/1000).toFixed(1);say('deck '+deck+' rate '+cfg.rate+'KB/s lat '+cfg.lat+' images '+im.length);
+ f.src='/ppt/load-test/run/'+deck;let first=0,turn=0,seen={},jumped=0,fontAt=0,off=0;const end=+g('sec',60)*1000,key=k=>{const e=new f.contentWindow.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true});f.contentWindow.dispatchEvent(e)};
+ const at=()=>{const d=f.contentDocument,s=d&&d.querySelector('#wp-stage>.wp-on');return s?[...s.parentElement.children].indexOf(s)+1:0};
+ while(performance.now()-t0<end){await nap(100);const d=f.contentDocument;if(!d||!d.body)continue;const p=at();
+  if(p&&!first){first=1;say(T()+'s page 1 shown')}
+  if(first&&!turn){const a=p,v=()=>d.querySelectorAll('.fragment.visible').length,b=v();key('ArrowRight');if(at()!==a||v()!==b){turn=1;say(T()+'s first key works');let n=0;while(at()<2&&n++<30)key('ArrowRight');say(T()+'s on page '+at())}}
+  if(turn&&!jumped&&+g('jump',0)){await nap(+g('jumpat',3)*1000);jumped=1;const J=+g('jump');for(let n=0;n<400&&at()<J;n++){key('ArrowRight');if(n%20==19)await nap(50)}say(T()+'s jumped to page '+at())}
+  const ims=[...d.querySelectorAll('img[data-src]')];ims.forEach(m=>{const s=m.closest('section'),n=[...s.parentElement.children].indexOf(s)+1;if(!seen[m.dataset.src]&&/^blob:/.test(m.src)){seen[m.dataset.src]=1;say(T()+'s image of page '+n)}});
+  const w=f.contentWindow.WP;if(w&&w.log&&w.log.fonts&&!fontAt){fontAt=1;say(T()+'s fonts')}
+  if(w&&w.log&&w.log.all){say(T()+'s ALL '+JSON.stringify(w.log));break}
+  if(+g('offat',0)&&!off&&performance.now()-t0>+g('offat')*1000){off=1;await set(Object.assign({},cfg,{off:1}));say(T()+'s network off')}
+ }
+ const d=f.contentDocument;if(g('walk')){key('Home');let n=0,bad=[];while(n++<900&&at()<d.querySelectorAll('#wp-stage>section').length)key('ArrowRight');say('walked to '+at()+' in '+n+' keys')}
+ say('title '+f.contentDocument.title+'; now page '+at()+'; missing '+[...d.querySelectorAll('img[data-src]')].filter(m=>!/^blob:/.test(m.src)).length);say('END')})().catch(e=>say('ERR '+e));
+</script>
